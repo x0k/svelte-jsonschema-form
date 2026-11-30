@@ -1,9 +1,4 @@
-import {
-  getValue,
-  getValueSnapshot,
-  setValue,
-  setValueAtPath,
-} from "@sjsf/form";
+import { getValue, getValueSnapshot, setValueAtPath } from "@sjsf/form";
 import { describe, expect, test } from "vitest";
 
 import { renderFieldForm } from "./helpers.js";
@@ -46,7 +41,7 @@ describe("value queries", () => {
 
     const value = getValue(form);
 
-    setValue(form, { name: "b" });
+    setValueAtPath(form, [], { name: "b" });
 
     expect(getValue(form)).not.toBe(value);
     expect(getValueSnapshot(form)).toEqual({ name: "b" });

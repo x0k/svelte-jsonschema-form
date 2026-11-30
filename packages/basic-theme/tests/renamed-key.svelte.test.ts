@@ -1,4 +1,4 @@
-import { setValue } from "@sjsf/form";
+import { setValueAtPath } from "@sjsf/form";
 import { tick } from "svelte";
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -96,13 +96,13 @@ describe("renaming an additional property key", () => {
     });
     await rename("a", "b");
 
-    setValue(form, { x: "one" });
+    setValueAtPath(form, [], { x: "one" });
     await tick();
-    setValue(form, { a: "one" });
+    setValueAtPath(form, [], { a: "one" });
     await tick();
     const a = element("a");
 
-    setValue(form, { a: "one", b: "two" });
+    setValueAtPath(form, [], { a: "one", b: "two" });
     await tick();
 
     expect(element("a")).toBe(a);

@@ -1,21 +1,21 @@
 import {
   getChildPath,
+  getFieldErrors,
   insertArrayItem,
   moveArrayItem,
   removeArrayItem,
   reset,
-  setValue,
   setValueAtPath,
   swapArrayItems,
   updateValueAtPath,
 } from "@sjsf/form";
 import type { SchemaObjectValue } from "@sjsf/form/core";
-import { describe, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { expectValue, renderFieldForm } from "./helpers.js";
 
 describe("value commands", () => {
-  test("setValue replaces the whole value and merges property defaults", async () => {
+  test("reset with initialData replaces the whole value and merges property defaults", async () => {
     const { form } = await renderFieldForm({
       schema: {
         type: "object",
@@ -27,9 +27,79 @@ describe("value commands", () => {
       initialValue: {},
     });
 
-    setValue(form, { age: 42 });
+    reset(form, { age: 42 });
 
     expectValue(form, { name: "anon", age: 42 });
+  });
+
+  test("reset with initialData clears all errors", async () => {
+    const { form } = await renderFieldForm({
+      schema: {
+        type: "object",
+        properties: {
+          name: { type: "string" },
+          age: { type: "number" },
+        },
+      },
+      initialValue: { name: "a", age: 1 },
+      initialErrors: [
+        { path: ["name"], message: "name bad" },
+        { path: ["age"], message: "age bad" },
+        { path: [], message: "root bad" },
+      ],
+    });
+
+    reset(form, { name: "b", age: 1 });
+
+    expect(getFieldErrors(form, ["name"])).toEqual([]);
+    expect(getFieldErrors(form, ["age"])).toEqual([]);
+    expect(getFieldErrors(form, [])).toEqual([]);
+  });
+
+  test("reset with initialData clears the errors of a replaced root primitive", async () => {
+    const { form } = await renderFieldForm({
+      schema: { type: "string" },
+      initialValue: "a",
+      initialErrors: [{ path: [], message: "bad" }],
+    });
+
+    reset(form, "b");
+
+    expect(getFieldErrors(form, [])).toEqual([]);
+  });
+
+  test("reset with initialData clears the errors of a replaced root array", async () => {
+    const { form } = await renderFieldForm({
+      schema: { type: "array", items: { type: "string" } },
+      initialValue: ["a", "b"],
+      initialErrors: [
+        { path: [0], message: "first bad" },
+        { path: [1], message: "second bad" },
+        { path: [], message: "root bad" },
+      ],
+    });
+
+    reset(form, ["c", "b"]);
+
+    expect(getFieldErrors(form, [0])).toEqual([]);
+    expect(getFieldErrors(form, [1])).toEqual([]);
+    expect(getFieldErrors(form, [])).toEqual([]);
+  });
+
+  test("a root-level value command leaves errors to validation", async () => {
+    const { form } = await renderFieldForm({
+      schema: { type: "object", properties: { name: { type: "string" } } },
+      initialValue: { name: "a" },
+      initialErrors: [
+        { path: ["name"], message: "name bad" },
+        { path: [], message: "root bad" },
+      ],
+    });
+
+    setValueAtPath(form, [], { name: "b" });
+
+    expect(getFieldErrors(form, ["name"])).toEqual(["name bad"]);
+    expect(getFieldErrors(form, [])).toEqual(["root bad"]);
   });
 
   test("setValueAtPath accepts a plain path", async () => {
@@ -107,7 +177,7 @@ describe("value commands", () => {
       initialValue: ["a"],
     });
 
-    setValue(form, ["b"]);
+    reset(form, ["b"]);
     reset(form);
 
     expectValue(form, ["a"]);

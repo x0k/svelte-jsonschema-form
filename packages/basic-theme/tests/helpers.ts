@@ -25,7 +25,7 @@ import { render } from "vitest-browser-svelte";
 import { theme } from "../src/index.js";
 import "../src/specs.js";
 
-const defaults = {
+export const defaults = {
   theme,
   translation,
   resolver,

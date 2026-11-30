@@ -1,4 +1,4 @@
-import type { Schema, UiSchema } from "@sjsf/form";
+import { getFieldErrors, type Schema, type UiSchema } from "@sjsf/form";
 import { resolver as compatResolver } from "@sjsf/form/resolvers/compat";
 import { tick } from "svelte";
 import { describe, expect, test, vi } from "vitest";
@@ -215,6 +215,19 @@ describe("primitive field contracts", () => {
       });
 
       await expect.element(page.getByText("required")).toBeInTheDocument();
+    });
+
+    test("keeps a root error when the user edits the root value", async () => {
+      const { form } = await renderFieldForm({
+        schema: { type: "string", minLength: 3 },
+        initialValue: "a",
+        initialErrors: [{ path: [], message: "too short" }],
+      });
+
+      await userEvent.fill(page.getByRole("textbox").first(), "ab");
+
+      expectValue(form, "ab");
+      expect(getFieldErrors(form, [])).toEqual(["too short"]);
     });
   });
 
