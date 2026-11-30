@@ -4,10 +4,10 @@ import { getOrInsertComputed } from "#lib/map.js";
 import { isObject } from "#lib/object.js";
 
 import type { FieldPath } from "./id.js";
-import type { FormValueChange } from "./merger.js";
 import type {
   FieldValue,
   FormValue,
+  FormValueChange,
   FormValueRef,
   KeyedArraysMap,
   KeyedFieldValues,
@@ -27,7 +27,7 @@ export interface FormValueStore {
   get(): FormValue;
   /**
    * Replaces the whole value as-is. Schema defaults are not merged here;
-   * `setValue` is the command that merges them.
+   * `reset` is the command that merges them.
    */
   replace(value: FormValue): void;
   setAtPath(path: FieldPath, value: FieldValue): void;
@@ -41,28 +41,33 @@ export interface FormValueStore {
   ): void;
 }
 
+/**
+ * A write to the form value: a change at a path, or a replacement of the whole
+ * value.
+ */
+export type FormValueWrite =
+  | { kind: "change"; change: FormValueChange }
+  | { kind: "replace" };
+
 export interface FormValueStoreOptions {
   valueRef: FormValueRef;
   keyedArrays: KeyedArraysMap;
   /**
-   * Copies a value before an in-place update, so the value recorded as the
-   * previous one stays intact. The form passes its merger's implementation.
+   * Copies a value before an in-place update, so the recorded previous value
+   * stays intact. The form passes its value handler's implementation.
    */
   copyForChange: (value: FieldValue) => FieldValue;
   /**
-   * Called after a successful write with the value it replaced, so the defaults
-   * pass can tell a user-written value from an untouched default.
+   * Called after a successful write, once the store holds the written value.
    */
-  onChange: (change: FormValueChange) => void;
-  onReplace: () => void;
+  onWrite: (write: FormValueWrite) => void;
 }
 
 export function createFormValueStore({
   valueRef,
   keyedArrays,
   copyForChange,
-  onChange,
-  onReplace,
+  onWrite,
 }: FormValueStoreOptions): FormValueStore {
   let lastKey = Number.MIN_SAFE_INTEGER;
 
@@ -79,8 +84,8 @@ export function createFormValueStore({
       return valueRef.current;
     },
     replace(value) {
-      onReplace();
       valueRef.current = value;
+      onWrite({ kind: "replace" });
     },
     setAtPath(path, value) {
       const current = valueRef.current;
@@ -93,13 +98,13 @@ export function createFormValueStore({
             hadOwnValue: hasOwnValueAtPath(current, path),
           };
       const next = writeValueAtPath(current, path, value);
-      if (change !== undefined) {
-        onChange(change);
-      }
       // Non-root writes mutate the current value in place through Svelte's
       // proxy, so reassigning the same root would only invalidate root readers.
       if (next !== current) {
         valueRef.current = next;
+      }
+      if (change !== undefined) {
+        onWrite({ kind: "change", change });
       }
     },
     updateAtPath<V extends FieldValue = FieldValue>(
@@ -113,16 +118,18 @@ export function createFormValueStore({
       // taken before it runs.
       const oldValue = copyForChange(previous);
       const next = updateValueAtPath(current, path, update);
+      // A write can mutate the current value in place through Svelte's proxy,
+      // so reassigning the same root would only invalidate root readers.
+      if (next !== current) {
+        valueRef.current = next;
+      }
       // A callback over a primitive cannot have changed it in place, so an
       // unchanged result is a no-op, like the other two commands.
       if (
         isObject(previous) ||
         !Object.is(previous, getValueAtPath(next, path))
       ) {
-        onChange({ path, oldValue, hadOwnValue });
-      }
-      if (next !== current) {
-        valueRef.current = next;
+        onWrite({ kind: "change", change: { path, oldValue, hadOwnValue } });
       }
     },
     updateArrayAtPath(path, update) {
@@ -133,8 +140,11 @@ export function createFormValueStore({
         update(getKeyedArray(next), next.length);
         if (next.length > 0) {
           const written = writeValueAtPath(valueRef.current, path, next);
-          onChange({ path, oldValue: current, hadOwnValue });
           valueRef.current = written;
+          onWrite({
+            kind: "change",
+            change: { path, oldValue: current, hadOwnValue },
+          });
         }
         return;
       }
@@ -152,7 +162,7 @@ export function createFormValueStore({
         current.length !== before.length ||
         current.some((value, index) => value !== before[index])
       ) {
-        onChange({ path, oldValue, hadOwnValue });
+        onWrite({ kind: "change", change: { path, oldValue, hadOwnValue } });
       }
     },
   };

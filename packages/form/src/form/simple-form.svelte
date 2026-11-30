@@ -1,6 +1,4 @@
 <script lang="ts" generics="T">
-  import { onDestroy } from "svelte";
-
   import BasicForm from "./basic-form.svelte";
   import { createForm, type FormOptions } from "./create-form.svelte.js";
 
@@ -8,10 +6,6 @@
 
   // svelte-ignore state_referenced_locally
   const form = createForm(options);
-  onDestroy(() => {
-    form.validation.abort();
-    form.fieldsValidation.abort();
-  });
 </script>
 
 <BasicForm {form} />

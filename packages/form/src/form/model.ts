@@ -8,6 +8,8 @@ import type { KeyedArray } from "#lib/keyed-array.svelte.js";
 import type { Ref } from "#lib/svelte.svelte.js";
 import type { Trie } from "#lib/trie.js";
 
+import type { FieldPath } from "./id.js";
+
 export type Creatable<Result, Options> =
   | ((options: Options) => Result)
   | (() => Result)
@@ -24,6 +26,23 @@ export type KeyedFieldValues = KeyedArray<number, FieldValue>;
 export type KeyedArraysMap = WeakMap<SchemaArrayValue, KeyedFieldValues>;
 
 export type FormValueRef = Ref<FormValue>;
+
+/**
+ * A value replaced by a write at `path`.
+ */
+export interface FormValueChange {
+  path: FieldPath;
+  /**
+   * A snapshot of the value at `path` before the change. Later in-place writes
+   * must not alter it.
+   */
+  oldValue: FieldValue;
+  /**
+   * Whether `path` had an own value before the change. A `false` value means
+   * the change created the entry, so replaying it removes the entry.
+   */
+  hadOwnValue: boolean;
+}
 
 export type PathTrieRef<T> = Ref<Trie<RPath[number], T>>;
 

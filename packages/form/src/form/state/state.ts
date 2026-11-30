@@ -9,7 +9,6 @@ import {
   CORE_VALIDATOR,
 } from "#core/internals.js";
 import type { DataURLToBlob } from "#lib/file.js";
-import { noop } from "#lib/function.js";
 import type { DeepPartial } from "#lib/types.js";
 
 import type { Theme } from "../components.js";
@@ -47,6 +46,7 @@ import {
   FORM_ID_BUILDER,
   FORM_INITIAL_DEFAULTS_GENERATED,
   FORM_INITIAL_VALUE,
+  FORM_VALIDATION_REQUEST,
 } from "../internals.js";
 import type { FormMerger } from "../merger.js";
 import type {
@@ -61,9 +61,9 @@ import {
   type UiSchema,
   type UiSchemaRoot,
 } from "../ui-schema.js";
-import type { FailureValidationResult, FormValidator } from "../validator.js";
+import type { FormValidator } from "../validator.js";
 import type { FormValueStore } from "../value-store.js";
-import { getValueSnapshot } from "./value.svelte.js";
+import { cancelValidation } from "./validate.js";
 
 export interface FormState<T> extends CoreContext {
   readonly validation: FormValidation<T>;
@@ -75,6 +75,7 @@ export interface FormState<T> extends CoreContext {
   readonly [CORE_VALUE_HANDLER]: ValueHandler;
   // Form internals
   readonly [FORM_VALUE]: FormValueStore;
+  [FORM_VALIDATION_REQUEST]: Promise<unknown> | undefined;
   [FORM_INITIAL_DEFAULTS_GENERATED]: boolean;
   readonly [FORM_INITIAL_VALUE]: DeepPartial<T> | undefined;
   readonly [FORM_ID_PREFIX]: string;
@@ -109,35 +110,23 @@ export function setFormContext<T>(form: FormState<T>) {
   setContext(FORM_CONTEXT, form);
 }
 
-export interface ValidateHandlers<T, E> {
-  onValid?: (value: T) => void;
-  onInvalid?: (result: FailureValidationResult) => void;
-  onValidationProcessError?: (error: E) => void;
-}
-
-export function validate<T>(
-  form: FormState<T>,
-  handlers: ValidateHandlers<T, unknown> = {}
-) {
-  const snapshot = getValueSnapshot(form);
-  return form.validation.runAsync(snapshot).then((result) => {
-    if (result.errors) {
-      handlers.onInvalid?.(result);
-    } else {
-      handlers.onValid?.(result.value);
-    }
-  }, handlers.onValidationProcessError ?? noop);
-}
-
-export function reset<T>(form: FormState<T>) {
-  form.validation.clear();
-  form.fieldsValidation.clear();
+/**
+ * Restores `initialValue`, or replaces the value with `initialData` when it is
+ * given, merging schema defaults. Clears validation, field state and all
+ * errors.
+ *
+ * @command
+ */
+export function reset<T>(form: FormState<T>, initialData?: DeepPartial<T>) {
+  cancelValidation(form);
   form[FORM_INITIAL_DEFAULTS_GENERATED] = false;
   form[FORM_FIELDS_STATE_MAP].clear();
   form[FORM_ERRORS].clear();
   form[FORM_VALUE].replace(
     form[CORE_MERGER].mergeFormDataAndSchemaDefaults({
-      formData: form[FORM_INITIAL_VALUE] as FormValue,
+      formData: (initialData === undefined
+        ? form[FORM_INITIAL_VALUE]
+        : initialData) as FormValue,
       schema: form[CORE_ROOT_SCHEMA],
     })
   );

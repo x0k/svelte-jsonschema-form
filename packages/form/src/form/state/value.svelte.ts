@@ -1,8 +1,6 @@
 import { untrack } from "svelte";
 
 import type { RPath, ReadonlySchemaValue } from "#core/index.js";
-import { CORE_ROOT_SCHEMA, CORE_MERGER } from "#core/internals.js";
-import type { DeepPartial } from "#lib/types.js";
 
 import { FORM_VALUE } from "../internals.js";
 import type { FieldValue, FormValue, KeyedFieldValues } from "../model.js";
@@ -152,24 +150,6 @@ export function swapArrayItems<T>(
     ) {
       array.swap(a, b);
     }
-  });
-}
-
-/**
- * Replaces the whole form value, merging schema defaults into it.
- * Additional-properties defaults are not generated.
- *
- * @command
- */
-export function setValue<T>(ctx: FormState<T>, value: DeepPartial<T>) {
-  untrack(() => {
-    ctx[FORM_VALUE].replace(
-      ctx[CORE_MERGER].mergeFormDataAndSchemaDefaults({
-        formData: value as FormValue,
-        schema: ctx[CORE_ROOT_SCHEMA],
-        initialDefaultsGenerated: true,
-      })
-    );
   });
 }
 

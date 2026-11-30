@@ -25,8 +25,7 @@ import {
 import { getOwn, getValueByPath, setOwn } from "#lib/object.js";
 
 import type { FieldPath } from "../id.js";
-import type { FormValueChange } from "../merger.js";
-import type { FieldValue, FormValue } from "../model.js";
+import type { FieldValue, FormValue, FormValueChange } from "../model.js";
 import type { FormState } from "../state/index.js";
 import { dropStaleDefaults, type DroppedDefault } from "./drop.js";
 import { deleteAtPath, replaceAtPath } from "./path.js";

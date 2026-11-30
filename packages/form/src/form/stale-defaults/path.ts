@@ -8,8 +8,7 @@ import {
 } from "#core/index.js";
 import { getOwn, getValueByPath, setOwn } from "#lib/object.js";
 
-import type { FormValueChange } from "../merger.js";
-import type { FieldValue, FormValue } from "../model.js";
+import type { FieldValue, FormValue, FormValueChange } from "../model.js";
 
 function copyContainer(
   value: FormValue,

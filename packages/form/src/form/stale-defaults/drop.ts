@@ -29,6 +29,7 @@ import {
   type SchemaObjectValue,
   type SchemaValue,
   type SchemaType,
+  isPathPrefix,
 } from "#core/index.js";
 import { CORE_MERGER } from "#core/internals.js";
 import { isSchemaObject } from "#lib/json-schema/index.js";
@@ -36,8 +37,7 @@ import { getOwn, setOwn } from "#lib/object.js";
 
 import { declaresValueFor } from "../declares-value.js";
 import type { FieldPath } from "../id.js";
-import type { FormValueChange } from "../merger.js";
-import type { FieldValue } from "../model.js";
+import type { FieldValue, FormValueChange } from "../model.js";
 import type { FormState } from "../state/index.js";
 import { rebuildOldFormData } from "./path.js";
 
@@ -212,13 +212,6 @@ function levelDefaults<T>(
     includeUndefinedValues: false,
   });
   return isSchemaObjectValue(defaults) ? defaults : {};
-}
-
-function isPathPrefix(prefix: RPath, path: RPath) {
-  return (
-    prefix.length <= path.length &&
-    prefix.every((part, index) => part === path[index])
-  );
 }
 
 interface NestedKey {

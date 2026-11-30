@@ -1,3 +1,4 @@
+import { getAbortSignal } from "svelte";
 import type { Attachment } from "svelte/attachments";
 import { on } from "svelte/events";
 import { SvelteMap } from "svelte/reactivity";
@@ -73,12 +74,14 @@ import {
   FORM_ID_BUILDER,
   FORM_INITIAL_DEFAULTS_GENERATED,
   FORM_INITIAL_VALUE,
+  FORM_VALIDATION_REQUEST,
 } from "./internals.js";
-import type { FormMerger, FormValueChange } from "./merger.js";
+import type { FormMerger } from "./merger.js";
 import {
   create,
   type Creatable,
   type FormValue,
+  type FormValueChange,
   type FormValueRef,
   type KeyedArraysMap,
   type RegisteredPathTrieRef,
@@ -92,6 +95,7 @@ import {
   type StaleDefaultsTriggerKeys,
 } from "./stale-defaults/index.js";
 import {
+  cancelValidation,
   getChildPath,
   reset,
   updateErrors,
@@ -226,6 +230,11 @@ export interface FormOptions<T>
   extraUiOptions?: ExtraUiOptions;
   fieldsValidationMode?: FieldsValidationMode;
   disabled?: boolean;
+  /**
+   * The form's initial value. Changing it after creation reseeds the form like
+   * `reset`: it clears validation and field state and recreates errors from
+   * `initialErrors`.
+   */
   initialValue?: DeepPartial<T>;
   initialErrors?: InitialErrors;
   /**
@@ -382,6 +391,7 @@ export function createForm<T>(options: FormOptions<T>): FormState<T> {
     weakMemoize(idCache, (path) => idBuilder.fromPath(path) as Id)
   );
   const errors = $derived.by(() => {
+    void valueRef;
     const errors = new FormErrors(pathsTrieRef);
     const initial = options.initialErrors;
     if (initial === undefined) {
@@ -411,11 +421,13 @@ export function createForm<T>(options: FormOptions<T>): FormState<T> {
   );
   const dataUrlToBlob = $derived(createDataURLtoBlob(schedulerYield));
   const translate = $derived(createTranslate(options.translation));
-  const fieldsStateMap = new SvelteMap<FieldPath, number>();
+  const fieldsStateMap = $derived.by(() => {
+    void valueRef;
+    return new SvelteMap<FieldPath, number>();
+  });
   let isFirstRender = true;
   let initialDefaultsGenerated = $derived.by(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    options.schema;
+    void valueRef;
     const result = isFirstRender;
     isFirstRender = false;
     return result;
@@ -432,34 +444,54 @@ export function createForm<T>(options: FormOptions<T>): FormState<T> {
         Promise.resolve(validator.validateFormValue(formValue));
     });
 
-  const validation: FormValidation<T> = createTask({
-    async execute(signal, value) {
-      return await validateForm(signal, value);
-    },
-    onSuccess(result) {
-      updateErrors(formState, result.errors ?? []);
-      if (result.errors === undefined) {
-        options.onValid?.(result.value);
-        fieldsStateMap.clear();
-        return;
+  const validation: FormValidation<T> = $derived.by(() => {
+    const ref = valueRef;
+    const task = createTask({
+      async execute(signal, value) {
+        return await validateForm(signal, value);
+      },
+      onSuccess(result) {
+        if (ref !== valueRef) {
+          return;
+        }
+        updateErrors(formState, result.errors ?? []);
+        if (result.errors === undefined) {
+          options.onValid?.(result.value);
+          fieldsStateMap.clear();
+          return;
+        }
+        options.onInvalid?.(result);
+      },
+      onFailure(error) {
+        if (ref !== valueRef) {
+          return;
+        }
+        updateFieldErrors(formState, rootPath, [
+          translate("validation-process-error", { error }),
+        ]);
+        options.onValidationProcessError?.(error);
+      },
+      get combinator() {
+        return options.validationCombinator;
+      },
+      get delayedMs() {
+        return options.validationDelayedMs;
+      },
+      get timeoutMs() {
+        return options.validationTimeoutMs;
+      },
+    });
+    getAbortSignal().addEventListener(
+      "abort",
+      () => {
+        formState[FORM_VALIDATION_REQUEST] = undefined;
+        task.clear();
+      },
+      {
+        once: true,
       }
-      options.onInvalid?.(result);
-    },
-    onFailure(error) {
-      updateFieldErrors(formState, rootPath, [
-        translate("validation-process-error", { error }),
-      ]);
-      options.onValidationProcessError?.(error);
-    },
-    get combinator() {
-      return options.validationCombinator;
-    },
-    get delayedMs() {
-      return options.validationDelayedMs;
-    },
-    get timeoutMs() {
-      return options.validationTimeoutMs;
-    },
+    );
+    return task;
   });
 
   const validateFields = $derived.by<
@@ -476,32 +508,45 @@ export function createForm<T>(options: FormOptions<T>): FormState<T> {
     return () => Promise.resolve([]);
   });
 
-  const fieldsValidation: FieldsValidation = createTask({
-    execute: debounce(
-      // To maintain reactivity
-      (s, c, v) => validateFields(s, c, v),
-      () => options.fieldsValidationDebounceMs ?? 300
-    ),
-    onSuccess(fieldErrors, config) {
-      updateFieldErrors(formState, config.path, fieldErrors);
-    },
-    onFailure(error, config, value) {
-      if (error.reason !== "aborted") {
-        updateFieldErrors(formState, config.path, [
-          translate("validation-process-error", { error }),
-        ]);
-      }
-      options.onFieldsValidationProcessError?.(error, config, value);
-    },
-    get combinator() {
-      return options.fieldsValidationCombinator ?? abortPrevious;
-    },
-    get delayedMs() {
-      return options.fieldsValidationDelayedMs;
-    },
-    get timeoutMs() {
-      return options.fieldsValidationTimeoutMs;
-    },
+  const fieldsValidation: FieldsValidation = $derived.by(() => {
+    const ref = valueRef;
+    const task = createTask({
+      execute: debounce(
+        // To maintain reactivity
+        (s, c, v) => validateFields(s, c, v),
+        () => options.fieldsValidationDebounceMs ?? 300
+      ),
+      onSuccess(fieldErrors, config) {
+        if (ref !== valueRef) {
+          return;
+        }
+        updateFieldErrors(formState, config.path, fieldErrors);
+      },
+      onFailure(error, config, value) {
+        if (ref !== valueRef) {
+          return;
+        }
+        if (error.reason !== "aborted") {
+          updateFieldErrors(formState, config.path, [
+            translate("validation-process-error", { error }),
+          ]);
+        }
+        options.onFieldsValidationProcessError?.(error, config, value);
+      },
+      get combinator() {
+        return options.fieldsValidationCombinator ?? abortPrevious;
+      },
+      get delayedMs() {
+        return options.fieldsValidationDelayedMs;
+      },
+      get timeoutMs() {
+        return options.fieldsValidationTimeoutMs;
+      },
+    });
+    getAbortSignal().addEventListener("abort", () => task.clear(), {
+      once: true,
+    });
+    return task;
   });
 
   const valueStore = createFormValueStore({
@@ -517,18 +562,23 @@ export function createForm<T>(options: FormOptions<T>): FormState<T> {
     },
     keyedArrays,
     copyForChange: (value) => valueHandler.copyForChange(value),
-    onChange(change) {
-      recordChange(change);
-    },
-    onReplace() {
-      pendingChanges.clear();
-      pendingChangesRef = valueRef;
+    onWrite(write) {
+      if (write.kind === "replace") {
+        pendingChanges.clear();
+        pendingChangesRef = valueRef;
+      } else {
+        recordChange(write.change);
+      }
     },
   });
 
   const formState: FormState<T> = {
-    validation,
-    fieldsValidation,
+    get validation() {
+      return validation;
+    },
+    get fieldsValidation() {
+      return fieldsValidation;
+    },
     // CORE INTERNALS
     get [CORE_ROOT_SCHEMA]() {
       return options.schema;
@@ -547,8 +597,11 @@ export function createForm<T>(options: FormOptions<T>): FormState<T> {
     },
     // FORM INTERNALS
     [FORM_VALUE]: valueStore,
+    [FORM_VALIDATION_REQUEST]: undefined,
     [FORM_CONFIGS_CACHE]: new WeakMap(),
-    [FORM_FIELDS_STATE_MAP]: fieldsStateMap,
+    get [FORM_FIELDS_STATE_MAP]() {
+      return fieldsStateMap;
+    },
     get [FORM_INITIAL_VALUE]() {
       return options.initialValue;
     },
@@ -794,6 +847,10 @@ export function createForm<T>(options: FormOptions<T>): FormState<T> {
   return formState;
 }
 
+/**
+ * Wires the `submit` and `reset` events of a `<form>` to `validate` and
+ * `reset`. In-flight validation is cancelled when the form is destroyed.
+ */
 export function handlers<T>(form: FormState<T>): Attachment<HTMLFormElement> {
   return (node) => {
     const disposeSubmit = on(node, "submit", (e) => {
@@ -807,6 +864,7 @@ export function handlers<T>(form: FormState<T>): Attachment<HTMLFormElement> {
     return () => {
       disposeReset();
       disposeSubmit();
+      cancelValidation(form);
     };
   };
 }

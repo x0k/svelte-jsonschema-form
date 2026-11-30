@@ -27,6 +27,13 @@ function toParts(ref: string): string[] {
     .map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
 }
 
+export function isPathPrefix(prefix: RPath, path: RPath) {
+  return (
+    prefix.length <= path.length &&
+    prefix.every((part, index) => part === path[index])
+  );
+}
+
 export function pathFromRef(ref: string): Path {
   if (ref === "#") {
     return [];

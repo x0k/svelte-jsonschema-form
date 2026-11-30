@@ -81,7 +81,7 @@
           return form[FORM_VALUE].get();
         },
         set current(v) {
-          form[FORM_VALUE].replace(v);
+          form[FORM_VALUE].setAtPath(path, v);
         },
       };
     }

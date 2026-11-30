@@ -19,8 +19,12 @@ import {
 
 import type { FieldPath } from "../id.js";
 import { internalRegisterFieldPath } from "../internals.js";
-import { type FormMerger, type FormValueChange } from "../merger.js";
-import type { FieldValue, RegisteredPathTrieRef } from "../model.js";
+import { type FormMerger } from "../merger.js";
+import type {
+  FieldValue,
+  FormValueChange,
+  RegisteredPathTrieRef,
+} from "../model.js";
 import type { FormState } from "../state/index.js";
 import { dropStaleDefaults } from "./drop.js";
 import { rebuildOldFormData } from "./path.js";
@@ -45,7 +49,7 @@ function path(...parts: (string | number)[]) {
 }
 
 function change(path: FieldPath, oldValue: FieldValue): FormValueChange {
-  return { path, oldValue };
+  return { path, oldValue, hadOwnValue: true };
 }
 
 function testForm(

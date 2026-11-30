@@ -39,7 +39,8 @@
 <Field
   type="field"
   bind:value={
-    () => ctx[FORM_VALUE].get() as undefined, (v) => ctx[FORM_VALUE].replace(v)
+    () => ctx[FORM_VALUE].get() as undefined,
+    (v) => ctx[FORM_VALUE].setAtPath(ctx[FORM_ROOT_PATH], v)
   }
   {config}
   uiOption={(opt) => retrieveUiOption(ctx, config, opt)}

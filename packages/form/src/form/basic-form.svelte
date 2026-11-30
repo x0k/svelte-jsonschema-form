@@ -4,6 +4,7 @@
   import Content from "./content.svelte";
   import Root from "./root.svelte";
   import {
+    cancelValidation,
     type FormState,
     reset,
     setFormContext,
@@ -22,6 +23,10 @@
 
   // svelte-ignore state_referenced_locally
   setFormContext(form);
+
+  const cancelTasks = () => () => {
+    cancelValidation(form);
+  };
 </script>
 
 <form
@@ -35,6 +40,7 @@
     reset(form);
   }}
   {...attributes}
+  {@attach cancelTasks}
 >
   <Root>
     <Content />

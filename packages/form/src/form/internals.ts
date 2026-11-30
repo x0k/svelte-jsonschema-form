@@ -41,6 +41,7 @@ export const FORM_INITIAL_DEFAULTS_GENERATED = Symbol(
   "form-initial-defaults-generated"
 );
 export const FORM_INITIAL_VALUE = Symbol("form-initial-value");
+export const FORM_VALIDATION_REQUEST = Symbol("form-validation-request");
 
 export function internalRegisterFieldPath(
   ref: RegisteredPathTrieRef<FieldPath>,

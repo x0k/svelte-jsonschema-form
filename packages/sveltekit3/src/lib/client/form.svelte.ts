@@ -4,7 +4,8 @@ import {
   type FormOptions,
   updateErrors,
   DEFAULT_ID_PREFIX,
-  setValue,
+  setValueAtPath,
+  type FormValue,
 } from "@sjsf/form";
 import { isRecord } from "@sjsf/form/lib/object";
 
@@ -90,7 +91,7 @@ export function createSvelteKitForm<
       return;
     }
     if (validationData.updateData) {
-      setValue(form, validationData.data as Meta["__formValue"]);
+      setValueAtPath(form, [], validationData.data as FormValue);
     }
     updateErrors(form, validationData.errors);
   });

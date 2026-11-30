@@ -1,10 +1,9 @@
 import { describe, expect, test } from "vitest";
 
 import type { FieldPath } from "./id.js";
-import type { FormValueChange } from "./merger.js";
-import type { FieldValue, FormValue } from "./model.js";
+import type { FieldValue, FormValue, FormValueChange } from "./model.js";
 import { copyForChange } from "./value-handler.js";
-import { createFormValueStore } from "./value-store.js";
+import { createFormValueStore, type FormValueWrite } from "./value-store.js";
 
 function path(...parts: (string | number)[]) {
   return parts as unknown as FieldPath;
@@ -27,12 +26,40 @@ function createStore(
     },
     keyedArrays: new WeakMap(),
     copyForChange: copy,
-    onChange,
-    onReplace() {},
+    onWrite(write) {
+      if (write.kind === "change") {
+        onChange(write.change);
+      }
+    },
   });
 }
 
 describe("createFormValueStore", () => {
+  test("replace stores the new value", () => {
+    const writes: FormValueWrite[] = [];
+    const initial = { a: 1 };
+    const next = { b: 2 };
+    let value = initial;
+    const store = createFormValueStore({
+      valueRef: {
+        get current() {
+          return value;
+        },
+        set current(v) {
+          value = v;
+        },
+      },
+      keyedArrays: new WeakMap(),
+      copyForChange,
+      onWrite: (write) => writes.push(write),
+    });
+
+    store.replace(next);
+
+    expect(writes).toEqual([{ kind: "replace" }]);
+    expect(store.get()).toBe(next);
+  });
+
   test("setAtPath keeps the root identity for non-root writes", () => {
     const initial = { a: 1, nested: { b: 2 } };
     const store = createStore(initial);
@@ -44,13 +71,17 @@ describe("createFormValueStore", () => {
   });
 
   test("setAtPath replaces the root for an empty path", () => {
+    const changes: FormValueChange[] = [];
     const initial = { a: 1 };
     const next = { b: 2 };
-    const store = createStore(initial);
+    const store = createStore(initial, (change) => changes.push(change));
 
     store.setAtPath(path(), next);
 
     expect(store.get()).toBe(next);
+    expect(changes).toEqual([
+      { path: [], oldValue: initial, hadOwnValue: true },
+    ]);
   });
 
   test("setAtPath does not record a no-op write", () => {
