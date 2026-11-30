@@ -24,6 +24,7 @@ import {
   type Schema,
   validateAdditionalPropertyKey,
   getFieldErrors,
+  moveFieldErrors,
   retrieveUiSchema,
   type UiSchemaDefinition,
   type UiOption,
@@ -432,6 +433,11 @@ export function createObjectContext<T>({
         delete obj[oldProp];
         return obj;
       });
+      // The errors under the old name describe the property that now lives
+      // under the new one, so they follow it (including nested field errors).
+      moveFieldErrors(ctx, config().path, (key) =>
+        key === oldProp ? newKey : key
+      );
       renamedKeys = withRenamedKey(renamedKeys, oldProp, newKey, heldKeys);
       onChange(val);
     },

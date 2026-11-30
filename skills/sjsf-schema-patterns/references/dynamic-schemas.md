@@ -53,6 +53,18 @@ defaults, including nested object and array defaults, so returning to an
 option restores those defaults. A value edited away from the previous option's
 defaults is kept as long as the new option can hold it.
 
+Switching options drops every error under the combination path except those the
+rest field still renders. The rest field renders the properties declared beside
+`oneOf`/`anyOf` and, when the parent allows additional or pattern properties,
+the keys the value holds, so an additional property can belong to it rather
+than to the option. That covers properties the new option declares too, as well
+as the old option's own additional and pattern properties. Errors filed at the
+field's own path stay, since the rest field and the new option share it and
+validation owns them. Switching a union type drops every error under the field
+path; the field's own errors stay. Structural array commands and
+additional-property renames likewise keep field errors with the data they
+describe.
+
 ---
 
 ## 2. Schema Dependencies

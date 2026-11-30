@@ -1,4 +1,4 @@
-import { setValueAtPath } from "@sjsf/form";
+import { getFieldErrors, setValueAtPath } from "@sjsf/form";
 import { tick } from "svelte";
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -33,6 +33,62 @@ function remove(id: string) {
 }
 
 describe("renaming an additional property key", () => {
+  test("moves a renamed property's errors to its new key", async () => {
+    const { form } = await renderFieldForm({
+      schema: { type: "object", additionalProperties: { type: "string" } },
+      initialValue: { start: "one", other: "two" },
+      initialErrors: [
+        { path: ["start"], message: "start bad" },
+        { path: ["other"], message: "other bad" },
+      ],
+    });
+
+    await rename("start", "renamed");
+
+    expect(getFieldErrors(form, ["start"])).toEqual([]);
+    expect(getFieldErrors(form, ["renamed"])).toEqual(["start bad"]);
+    expect(getFieldErrors(form, ["other"])).toEqual(["other bad"]);
+  });
+
+  test("moves a renamed object property's nested errors", async () => {
+    const objectSchema = {
+      type: "object" as const,
+      properties: { inner: { type: "string" as const } },
+    };
+    const { form } = await renderFieldForm({
+      schema: {
+        type: "object",
+        additionalProperties: objectSchema,
+      },
+      initialValue: { start: { inner: "one" } },
+      initialErrors: [{ path: ["start", "inner"], message: "inner bad" }],
+    });
+
+    await rename("start", "renamed");
+
+    expect(getFieldErrors(form, ["start", "inner"])).toEqual([]);
+    expect(getFieldErrors(form, ["renamed", "inner"])).toEqual(["inner bad"]);
+  });
+
+  test("merges errors when a rename takes a key holding errors", async () => {
+    const { form } = await renderFieldForm({
+      schema: { type: "object", additionalProperties: { type: "string" } },
+      initialValue: { start: "one", end: "two" },
+      initialErrors: [
+        { path: ["start"], message: "start bad" },
+        { path: ["end-1"], message: "variant bad" },
+      ],
+    });
+
+    await rename("start", "end");
+
+    expect(getFieldErrors(form, ["start"])).toEqual([]);
+    expect(getFieldErrors(form, ["end-1"])).toEqual([
+      "variant bad",
+      "start bad",
+    ]);
+  });
+
   test("keeps a key that matches no pattern editable", async () => {
     await renderFieldForm({
       schema: {

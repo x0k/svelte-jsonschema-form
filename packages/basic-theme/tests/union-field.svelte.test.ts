@@ -1,4 +1,4 @@
-import { getValueSnapshot, type Schema } from "@sjsf/form";
+import { getFieldErrors, getValueSnapshot, type Schema } from "@sjsf/form";
 import { describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
@@ -228,6 +228,43 @@ describe("union field", () => {
       await expect
         .element(page.getByRole("textbox").first())
         .toHaveValue("Additional property");
+    });
+
+    test("keeps the errors at the field's own path when the type changes", async () => {
+      const { form } = await renderFieldForm({
+        schema: stringOrNumberSchema,
+        initialValue: "text",
+        initialErrors: [{ path: [], message: "bad" }],
+      });
+
+      await userEvent.selectOptions(
+        page.getByRole("combobox").first(),
+        "number"
+      );
+
+      expect(getFieldErrors(form, [])).toEqual(["bad"]);
+    });
+
+    test("drops the errors under the type it leaves", async () => {
+      const { form } = await renderFieldForm({
+        schema: {
+          type: ["object", "string"],
+          properties: { child: { type: "string" } },
+        } as Schema,
+        initialValue: { child: "x" },
+        initialErrors: [
+          { path: [], message: "own bad" },
+          { path: ["child"], message: "child bad" },
+        ],
+      });
+
+      await userEvent.selectOptions(
+        page.getByRole("combobox").first(),
+        "string"
+      );
+
+      expect(getFieldErrors(form, [])).toEqual(["own bad"]);
+      expect(getFieldErrors(form, ["child"])).toEqual([]);
     });
 
     test("selects null for a null type", async () => {

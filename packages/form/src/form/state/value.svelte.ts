@@ -4,7 +4,7 @@ import type { RPath, ReadonlySchemaValue } from "#core/index.js";
 
 import { FORM_VALUE } from "../internals.js";
 import type { FieldValue, FormValue, KeyedFieldValues } from "../model.js";
-import { getFieldPath } from "./internals.js";
+import { getFieldPath, moveFieldErrors } from "./internals.js";
 import type { FormState } from "./state.js";
 
 function updateArray<T>(
@@ -62,11 +62,20 @@ export function insertArrayItem<T>(
   value: FieldValue,
   index?: number
 ) {
+  if (index !== undefined && (!Number.isInteger(index) || index < 0)) {
+    return;
+  }
   updateArray(ctx, path, (array, length) => {
     if (index === undefined) {
       array.push(value);
-    } else if (Number.isInteger(index) && index >= 0 && index <= length) {
+    } else if (index <= length) {
       array.insert(index, value);
+      // Appending at the end shifts nothing, so no error keys can change.
+      if (index < length) {
+        moveFieldErrors(ctx, path, (key) =>
+          typeof key === "number" && key >= index ? key + 1 : key
+        );
+      }
     }
   });
 }
@@ -85,6 +94,15 @@ export function removeArrayItem<T>(
   updateArray(ctx, path, (array, length) => {
     if (Number.isInteger(index) && index >= 0 && index < length) {
       array.remove(index);
+      moveFieldErrors(ctx, path, (key) => {
+        if (typeof key !== "number") {
+          return key;
+        }
+        if (key === index) {
+          return undefined;
+        }
+        return key > index ? key - 1 : key;
+      });
     }
   });
 }
@@ -123,6 +141,18 @@ export function moveArrayItem<T>(
         array.swap(i, i - 1);
       }
     }
+    moveFieldErrors(ctx, path, (key) => {
+      if (typeof key !== "number") {
+        return key;
+      }
+      if (key === from) {
+        return to;
+      }
+      if (from < to) {
+        return key > from && key <= to ? key - 1 : key;
+      }
+      return key >= to && key < from ? key + 1 : key;
+    });
   });
 }
 
@@ -149,6 +179,9 @@ export function swapArrayItems<T>(
       b < length
     ) {
       array.swap(a, b);
+      moveFieldErrors(ctx, path, (key) =>
+        key === a ? b : key === b ? a : key
+      );
     }
   });
 }

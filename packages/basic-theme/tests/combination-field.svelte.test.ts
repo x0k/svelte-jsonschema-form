@@ -1,4 +1,5 @@
 import {
+  getFieldErrors,
   getValueSnapshot,
   setValueAtPath,
   updateValueAtPath,
@@ -987,6 +988,132 @@ describe("combination field contracts", () => {
       expectValue(form, { mode: "second", x: "b", note: "hello" });
       // A single scheduled pass may search more than once while it settles.
       expect(searchCalls).toBeGreaterThan(0);
+    });
+  });
+
+  describe("errors on option switch", () => {
+    test("drops the errors of the option it leaves and keeps the field's own error", async () => {
+      const { form } = await renderFieldForm({
+        schema: objectSharedAnyOfSchema,
+        initialValue: { shared: "s", foo: "f" },
+        initialErrors: [
+          { path: [], message: "root bad" },
+          { path: ["shared"], message: "shared bad" },
+          { path: ["foo"], message: "foo bad" },
+        ],
+      });
+
+      await userEvent.selectOptions(
+        page.getByRole("combobox").first(),
+        "Option 2"
+      );
+
+      // The path is shared by the combination field and the rest field that
+      // renders `shared`, so an error there may still describe a rendered field.
+      expect(getFieldErrors(form, [])).toEqual(["root bad"]);
+      expect(getFieldErrors(form, ["shared"])).toEqual(["shared bad"]);
+      expect(getFieldErrors(form, ["foo"])).toEqual([]);
+    });
+
+    test("keeps only the errors of properties declared beside the options", async () => {
+      const { form } = await renderFieldForm({
+        schema: {
+          type: "object",
+          properties: { code: { type: "string" } },
+          anyOf: [
+            {
+              properties: {
+                name: { type: "string" },
+                holder: { type: "string" },
+              },
+            },
+            {
+              properties: {
+                name: { type: "string" },
+                reference: { type: "string" },
+              },
+            },
+          ],
+        } satisfies Schema,
+        initialValue: { code: "c", name: "n", holder: "h" },
+        initialErrors: [
+          { path: ["code"], message: "code bad" },
+          { path: ["name"], message: "name bad" },
+          { path: ["holder"], message: "holder bad" },
+        ],
+      });
+
+      await userEvent.selectOptions(
+        page.getByRole("combobox").first(),
+        "Option 2"
+      );
+
+      expect(getFieldErrors(form, ["code"])).toEqual(["code bad"]);
+      // `name` is declared by both options, but it belongs to the option
+      // subtree, so the switch drops it instead of reconciling both lists.
+      expect(getFieldErrors(form, ["name"])).toEqual([]);
+      expect(getFieldErrors(form, ["holder"])).toEqual([]);
+    });
+
+    test("drops the errors of additional properties only the option renders", async () => {
+      const { form } = await renderFieldForm({
+        schema: {
+          type: "object",
+          oneOf: [
+            {
+              properties: { foo: { type: "string" } },
+              additionalProperties: true,
+            },
+            { properties: { bar: { type: "string" } } },
+          ],
+        } satisfies Schema,
+        initialValue: { foo: "f", extra: "e" },
+        initialErrors: [
+          { path: ["foo"], message: "foo bad" },
+          { path: ["extra"], message: "extra bad" },
+        ],
+      });
+
+      await userEvent.selectOptions(
+        page.getByRole("combobox").first(),
+        "Option 2"
+      );
+
+      // The parent declares no additional properties, so the rest field renders
+      // neither key once the old option is gone.
+      expect(getFieldErrors(form, ["foo"])).toEqual([]);
+      expect(getFieldErrors(form, ["extra"])).toEqual([]);
+    });
+
+    test("keeps the errors of additional properties the rest field renders", async () => {
+      const { form } = await renderFieldForm({
+        schema: {
+          type: "object",
+          properties: { shared: { type: "string" } },
+          additionalProperties: true,
+          oneOf: [
+            { properties: { foo: { type: "string" } } },
+            { properties: { bar: { type: "string" } } },
+          ],
+        } satisfies Schema,
+        initialValue: { shared: "s", foo: "f", extra: "e" },
+        initialErrors: [
+          { path: ["shared"], message: "shared bad" },
+          { path: ["foo"], message: "foo bad" },
+          { path: ["extra"], message: "extra bad" },
+        ],
+      });
+
+      await userEvent.selectOptions(
+        page.getByRole("combobox").first(),
+        "Option 2"
+      );
+
+      // The rest field renders `shared` and, because the parent allows
+      // additional properties, `foo` and `extra` too, so their fields stay.
+      expect(getFieldErrors(form, ["shared"])).toEqual(["shared bad"]);
+      expect(getFieldErrors(form, ["foo"])).toEqual(["foo bad"]);
+      expect(getFieldErrors(form, ["extra"])).toEqual(["extra bad"]);
     });
   });
 

@@ -183,6 +183,134 @@ describe("value commands", () => {
     expectValue(form, ["a"]);
   });
 
+  test("insertArrayItem shifts errors of the items after the insertion point", async () => {
+    const { form } = await renderFieldForm({
+      schema: { type: "array", items: { type: "string" } },
+      initialValue: ["a", "b"],
+      initialErrors: [
+        { path: [], message: "array bad" },
+        { path: [0], message: "a bad" },
+        { path: [1], message: "b bad" },
+      ],
+    });
+
+    insertArrayItem(form, [], "x", 0);
+
+    expect(getFieldErrors(form, [])).toEqual(["array bad"]);
+    expect(getFieldErrors(form, [0])).toEqual([]);
+    expect(getFieldErrors(form, [1])).toEqual(["a bad"]);
+    expect(getFieldErrors(form, [2])).toEqual(["b bad"]);
+  });
+
+  test("removeArrayItem drops the removed item's errors and shifts the rest", async () => {
+    const { form } = await renderFieldForm({
+      schema: { type: "array", items: { type: "string" } },
+      initialValue: ["a", "b", "c"],
+      initialErrors: [
+        { path: [0], message: "a bad" },
+        { path: [1], message: "b bad" },
+        { path: [2], message: "c bad" },
+      ],
+    });
+
+    removeArrayItem(form, [], 1);
+
+    expectValue(form, ["a", "c"]);
+    expect(getFieldErrors(form, [0])).toEqual(["a bad"]);
+    expect(getFieldErrors(form, [1])).toEqual(["c bad"]);
+    expect(getFieldErrors(form, [2])).toEqual([]);
+  });
+
+  test("moveArrayItem moves each item's errors to its new index", async () => {
+    const { form } = await renderFieldForm({
+      schema: { type: "array", items: { type: "string" } },
+      initialValue: ["a", "b", "c"],
+      initialErrors: [
+        { path: [0], message: "a bad" },
+        { path: [1], message: "b bad" },
+        { path: [2], message: "c bad" },
+      ],
+    });
+
+    moveArrayItem(form, [], 0, 2);
+
+    expectValue(form, ["b", "c", "a"]);
+    expect(getFieldErrors(form, [0])).toEqual(["b bad"]);
+    expect(getFieldErrors(form, [1])).toEqual(["c bad"]);
+    expect(getFieldErrors(form, [2])).toEqual(["a bad"]);
+  });
+
+  test("swapArrayItems exchanges the items' errors", async () => {
+    const { form } = await renderFieldForm({
+      schema: { type: "array", items: { type: "string" } },
+      initialValue: ["a", "b", "c"],
+      initialErrors: [
+        { path: [0], message: "a bad" },
+        { path: [1], message: "b bad" },
+        { path: [2], message: "c bad" },
+      ],
+    });
+
+    swapArrayItems(form, [], 0, 2);
+
+    expectValue(form, ["c", "b", "a"]);
+    expect(getFieldErrors(form, [0])).toEqual(["c bad"]);
+    expect(getFieldErrors(form, [1])).toEqual(["b bad"]);
+    expect(getFieldErrors(form, [2])).toEqual(["a bad"]);
+  });
+
+  test("array commands re-key errors of nested item fields", async () => {
+    const { form } = await renderFieldForm({
+      schema: {
+        type: "object",
+        properties: {
+          items: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: { name: { type: "string" } },
+            },
+          },
+        },
+      },
+      initialValue: { items: [{ name: "a" }, { name: "b" }] },
+      initialErrors: [
+        { path: ["items", 0, "name"], message: "a bad" },
+        { path: ["items", 1, "name"], message: "b bad" },
+      ],
+    });
+
+    swapArrayItems(form, ["items"], 0, 1);
+
+    expect(getFieldErrors(form, ["items", 0, "name"])).toEqual(["b bad"]);
+    expect(getFieldErrors(form, ["items", 1, "name"])).toEqual(["a bad"]);
+  });
+
+  test("array commands reuse the error lists they do not change", async () => {
+    const { form } = await renderFieldForm({
+      schema: {
+        type: "object",
+        properties: {
+          a: { type: "array", items: { type: "string" } },
+          b: { type: "array", items: { type: "string" } },
+        },
+      },
+      initialValue: { a: ["a", "b"], b: ["c"] },
+      initialErrors: [
+        { path: ["a", 0], message: "a0 bad" },
+        { path: ["b", 0], message: "b0 bad" },
+      ],
+    });
+
+    const untouched = getFieldErrors(form, ["b", 0]);
+    const moved = getFieldErrors(form, ["a", 0]);
+
+    insertArrayItem(form, ["a"], "x", 0);
+
+    expect(getFieldErrors(form, ["b", 0])).toBe(untouched);
+    expect(getFieldErrors(form, ["a", 1])).toBe(moved);
+  });
+
   test("array commands ignore non-integer indices", async () => {
     const { form } = await renderFieldForm({
       schema: { type: "array", items: { type: "string" } },

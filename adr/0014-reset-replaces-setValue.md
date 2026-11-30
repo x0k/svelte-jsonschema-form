@@ -16,8 +16,10 @@ A caller that wants to replace the value but keep the form state uses
 Every whole-value replacement clears all field errors, whatever the shape of
 the value: `reset(form, data)`, `reset(form)`, and a reactive `initialValue`
 reseed. `setValueAtPath(form, [], data)` is a path edit, not a replacement: it
-keeps the current errors. The other value commands also leave errors alone;
-validation owns them.
+keeps the current errors. `setValueAtPath` and `updateValueAtPath` also leave
+errors alone; validation owns them. Structural array commands and
+additional-property renames re-key errors so they follow the data, as recorded
+in [ADR 0017](./0017-structural-commands-rekey-errors.md).
 
 ## Why
 

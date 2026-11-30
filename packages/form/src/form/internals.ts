@@ -171,6 +171,82 @@ export class FormErrors {
     return this.#map.get(path)?.array;
   }
 
+  /**
+   * Moves the errors filed under a key directly below `path` to the key
+   * `mapKey` returns, dropping them when it returns `undefined`. Errors at
+   * `path` itself and under keys `mapKey` leaves alone stay put. Errors that
+   * land on the same path are merged.
+   */
+  moveUnder(
+    path: FieldPath,
+    mapKey: (key: RPath[number]) => RPath[number] | undefined
+  ): this {
+    // Structural commands run on every insert/remove/move/swap, most of which
+    // happen before the form has been validated.
+    if (this.#map.size === 0) {
+      return this;
+    }
+    const depth = path.length;
+    const moved: Array<[FieldPath, { set: Set<string>; array: string[] }]> = [];
+    const removed: FieldPath[] = [];
+    for (const [p, errors] of this.#map) {
+      if (p.length <= depth) {
+        continue;
+      }
+      let under = true;
+      for (let i = 0; i < depth; i++) {
+        if (p[i] !== path[i]) {
+          under = false;
+          break;
+        }
+      }
+      if (!under) {
+        continue;
+      }
+      const oldKey = p[depth]!;
+      const newKey = mapKey(oldKey);
+      if (newKey === undefined) {
+        removed.push(p);
+      } else if (newKey !== oldKey) {
+        removed.push(p);
+        moved.push([
+          internalRegisterFieldPath(
+            this.ref,
+            p.length === depth + 1
+              ? [...path, newKey]
+              : [...path, newKey, ...p.slice(depth + 1)]
+          ),
+          errors,
+        ]);
+      }
+    }
+    if (removed.length === 0) {
+      return this;
+    }
+    // Remove every source before adding the destinations, so a destination
+    // that was also a source does not keep the errors that moved away.
+    for (const p of removed) {
+      this.#map.delete(p);
+    }
+    // A destination that is currently free takes over the moved entry as-is,
+    // so its list keeps the same identity for readers. Errors already filed at
+    // an occupied destination keep their place; arriving errors are appended.
+    for (const [target, errors] of moved) {
+      const existing = this.#map.get(target);
+      if (existing === undefined) {
+        this.#map.set(target, errors);
+        continue;
+      }
+      for (const message of errors.array) {
+        if (!existing.set.has(message)) {
+          existing.set.add(message);
+          existing.array.push(message);
+        }
+      }
+    }
+    return this;
+  }
+
   updateFieldErrors(path: FieldPath, errors: Update<string[]>) {
     if (typeof errors === "function") {
       const arr = this.#map.get(path)?.array ?? [];

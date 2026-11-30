@@ -122,4 +122,9 @@ reset(form);
 ```
 
 `insertArrayItem` appends by default; pass the index as the fourth argument to
-insert at a specific position.
+insert at a specific position. These structural commands keep field errors with
+the item they belong to: an insert shifts the errors at and after the insertion
+index, a remove drops the removed item's errors and shifts the later ones, a
+move or swap carries them to the item's new index, and errors at the array's own
+path stay put. Renaming an additional property likewise moves the errors under
+its old key to the new one.

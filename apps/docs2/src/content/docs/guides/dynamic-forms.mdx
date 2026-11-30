@@ -29,6 +29,8 @@ For non-object schemas, keywords declared beside `oneOf` or `anyOf` also apply t
 
 When you switch options, values the new option can hold are carried over and its defaults are applied, including nested object and array defaults, so switching away from an option and back restores them. A value edited away from the previous option's defaults is kept as long as the new option can hold it.
 
+The switch drops every field error under the combination path except those the rest field still renders. The rest field renders the properties declared beside `oneOf`/`anyOf` and, when the parent allows additional or pattern properties, the keys the value holds, so an additional property can belong to it rather than to the option. That covers properties the new option declares too, as well as the old option's own additional and pattern properties. Errors filed at the field's own path stay, because the rest field and the new option share that path and validation owns its errors. Switching the selected type of a union field drops every error under the field path; the field's own errors stay.
+
 <Demo name="one-of" client:visible />
 
 ## dependencies

@@ -2,6 +2,7 @@ import type { JSONSchema7TypeName } from "json-schema";
 import { getContext, setContext, untrack } from "svelte";
 
 import {
+  additionalPropertiesKeyword,
   ANY_OF_KEY,
   canUnionTypeShowData,
   castToUnionType,
@@ -11,6 +12,7 @@ import {
   getRenderedOptionSchema,
   getSimpleSchemaType,
   getUnionValueSchema,
+  isSchemaObjectValue,
   ONE_OF_KEY,
   retrieveSchema,
   typeOfValue,
@@ -21,6 +23,7 @@ import {
   getDefaultFieldState,
   getPseudoId,
   getPseudoPath,
+  moveFieldErrors,
   retrieveEnumValueMapperBuilder,
   retrieveUiSchema,
   uiTitleOption,
@@ -196,10 +199,42 @@ export function createXxxOfCombinationContext<T>({
     normalizedSelectedOption ?? pendingSelectedOption
   );
 
+  // A command, not a derivation: its reads must not become dependencies of
+  // whatever context invokes it (a widget may assign its bindable value from an
+  // effect). The nested reads are all deliberately untracked for that reason.
   function selectOption(nextSelected: number | undefined) {
-    if (typeof nextSelected === "number") {
+    untrack(() => {
+      if (typeof nextSelected !== "number") {
+        return;
+      }
+      if (nextSelected !== selectedOption) {
+        // The switch replaces the option's subtree, but not the object field
+        // that renders the properties beside the options. Besides the declared
+        // sibling properties, that field renders the keys the value holds when
+        // the parent allows additional or pattern properties, so an additional
+        // property can belong to it rather than to the option. Every other key
+        // is part of the option's subtree and goes with it; comparing the old
+        // and new option schemas would only keep an error validation refreshes
+        // anyway.
+        const schema = config().schema;
+        const siblingProperties = schema.properties;
+        const currentValue = value();
+        const restValue =
+          (schema.patternProperties !== undefined ||
+            Boolean(additionalPropertiesKeyword(schema))) &&
+          isSchemaObjectValue(currentValue)
+            ? currentValue
+            : undefined;
+        moveFieldErrors(ctx, config().path, (key) =>
+          (siblingProperties !== undefined &&
+            Object.hasOwn(siblingProperties, key)) ||
+          (restValue !== undefined && Object.hasOwn(restValue, key))
+            ? key
+            : undefined
+        );
+      }
       pendingSelectedOption = nextSelected;
-    }
+    });
   }
 
   // Syncs pending → normalized. When the pending selection differs from the
@@ -433,17 +468,24 @@ export function createUnionCombinationContext<T>({
   );
 
   function selectOption(nextSelected: number | undefined) {
-    const type =
-      typeof nextSelected === "number" ? types[nextSelected] : undefined;
-    if (type === undefined) {
-      return;
-    }
-    pickedType = type;
-    const currentValue = untrack(value);
-    const nextValue = castToUnionType(currentValue, type);
-    if (!Object.is(currentValue, nextValue)) {
-      setValue(nextValue);
-    }
+    untrack(() => {
+      const type =
+        typeof nextSelected === "number" ? types[nextSelected] : undefined;
+      if (type === undefined) {
+        return;
+      }
+      if (type !== selectedType) {
+        // The old type's nested fields are gone. The error at the path itself
+        // stays, like any other data edit, and validation refreshes it.
+        moveFieldErrors(ctx, config().path, () => undefined);
+      }
+      pickedType = type;
+      const currentValue = value();
+      const nextValue = castToUnionType(currentValue, type);
+      if (!Object.is(currentValue, nextValue)) {
+        setValue(nextValue);
+      }
+    });
   }
 
   const optionsUiSchemas = $derived(
