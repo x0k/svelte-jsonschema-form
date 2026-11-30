@@ -97,6 +97,11 @@ export interface FormOptions<T> extends UiOptionsRegistryOption {
   extraUiOptions?: ExtraUiOptions;
   fieldsValidationMode?: FieldsValidationMode;
   disabled?: boolean;
+  /**
+   * The form's initial value. Changing it after creation reseeds the form like
+   * `reset`: it clears validation and field state and recreates errors from
+   * `initialErrors`.
+   */
   initialValue?: DeepPartial<T>;
   initialErrors?: InitialErrors;
   /**

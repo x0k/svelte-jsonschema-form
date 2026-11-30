@@ -5,7 +5,6 @@
   } from "@sjsf/ajv8-validator";
   import { ON_INPUT, BasicForm, createForm, hasErrors } from "@sjsf/form";
   import Ajv, { type AsyncSchema, type SchemaValidateFunction } from "ajv";
-  import { onDestroy } from "svelte";
 
   import { getDemoContext } from "@/lib/demo";
 
@@ -42,10 +41,6 @@
     schema,
     fieldsValidationMode: ON_INPUT,
     onValid: console.log,
-  });
-  onDestroy(() => {
-    form.validation.abort();
-    form.fieldsValidation.abort();
   });
 </script>
 

@@ -40,6 +40,11 @@ export interface FormOptions<T> {
 
   // Form State & Values
   disabled?: boolean;
+  /**
+   * The form's initial value. Changing it after creation reseeds the form like
+   * `reset`: it clears validation and field state and recreates errors from
+   * `initialErrors`.
+   */
   initialValue?: DeepPartial<T>;
   initialErrors?: InitialErrors;
 
@@ -88,15 +93,14 @@ import {
   moveArrayItem,
   removeArrayItem,
   reset,
-  setValue,
   setValueAtPath,
   swapArrayItems,
   updateValueAtPath,
 } from "@sjsf/form";
 import type { SchemaObjectValue } from "@sjsf/form/core";
 
-// Replace the whole value (schema defaults are merged)
-setValue(form, { username: "bob" });
+// Replace the whole value and reset validation, field state and errors
+reset(form, { username: "bob" });
 
 // Paths are plain arrays (RPath); the commands cache the FieldPath internally
 setValueAtPath(form, ["username"], "alice");

@@ -36,6 +36,13 @@ export interface FormValueStore {
   ): void;
 }
 
+// A value replaced by a write at `path`; the stale-defaults pass replays it.
+export interface FormValueChange {
+  path: FieldPath;
+  oldValue: FieldValue;
+  hadOwnValue: boolean;
+}
+
 // Internal error store; read it through getErrors() / getFieldErrors().
 export interface FormErrors extends Iterable<[FieldPath, string[]]> {
   getFieldErrors(path: FieldPath): ReadonlyArray<string> | undefined;
@@ -131,30 +138,40 @@ properties you read. Treat the returned value as read-only and use the value
 commands to update the form. Use `getValueSnapshot(form)` when you need a
 detached copy, for example to compare against a previous value.
 
-Use the standalone `validate(form, handlers)` and `reset(form)` functions
-(with the `handlers(form)` form attachment) to validate or reset the whole form.
+Use the standalone `validate(form, handlers)` command and `reset(form)` (with
+the `handlers(form)` form attachment) to validate or reset the whole form.
+`validate` runs the form validation task, which updates the errors and calls the
+handlers. It reports the result through the handlers rather than returning a
+promise. It only calls them for the request that is still current: a reset, a
+newer `validate` call, or a reactive `initialValue` reseed discards the earlier
+result without calling the handlers. `BasicForm` and the `handlers(form)`
+attachment cancel pending validation for both tasks when the `<form>` is
+destroyed.
 
 **Commands:**
 
+- `cancelValidation` clears the current validation request and cancels in-flight form and field validation without reporting a failure.
 - `updateErrors` replaces all field errors with the given validation errors.
 - `updateFieldErrors` replaces one field's errors.
 - `setFieldState` sets a field's state.
 - `validateField` runs field validation for a field config and value.
 - `validateAdditionalPropertyKey` checks an additional-property key and stores the result on the field.
 - `validateFileList` validates a file list asynchronously and stores the result on the field.
-- `setValue` replaces the whole form value and merges schema property defaults; additional-properties defaults are not generated.
 - `setValueAtPath` replaces the value at a path.
 - `updateValueAtPath` applies an update to the value at a path; annotate the callback parameter to work with a specific value type (e.g. `SchemaObjectValue`), and use it to mutate an object in place.
 - `insertArrayItem`, `removeArrayItem`, `moveArrayItem`, and `swapArrayItems` perform structural array changes through the array's `KeyedArray`, so item keys stay in sync. They do nothing when an index is not an integer or is out of bounds.
 
-Use the standalone `reset(form)` function (with the `handlers(form)` form attachment) to restore the form to its `initialValue`.
+Use the standalone `reset(form)` function (with the `handlers(form)` form attachment) to restore the form to its `initialValue`, or `reset(form, data)` to replace the value with `data` and clear validation, field state and errors.
 
 `setValueAtPath`, `updateValueAtPath`, and the structural array commands record
 the replaced value, so the form can resolve the data as it was before the change
 and replace defaults left behind by a swapped `dependencies` or
-`if`/`then`/`else` branch. `setValue` replaces the whole value and clears the
-pending changes instead. Form data cannot be modified directly from outside the
-form; use these commands instead.
+`if`/`then`/`else` branch. A root-level `setValueAtPath(form, [], value)` is
+still an edit and keeps the errors. `reset(form, data)` is the whole-value
+replacement: it merges schema defaults, clears the pending changes, validation,
+field state and all errors. A reactive `initialValue` reseed clears the same
+state as `reset` and re-applies `initialErrors`. Form data cannot be modified
+directly from outside the form; use these commands instead.
 
 ### `query` vs `command`
 

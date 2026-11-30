@@ -42,7 +42,7 @@ flowchart TD
   subgraph Commands["Commands"]
     updateErrors["updateErrors"]
     updateFieldErrors["updateFieldErrors"]
-    setValue["setValue"]
+    reset["reset"]
     setValueAtPath["setValueAtPath"]
     updateValueAtPath["updateValueAtPath"]
     insertArrayItem["insertArrayItem"]
@@ -86,7 +86,7 @@ flowchart TD
 
   errors -.-> updateErrors
   errors -.-> updateFieldErrors
-  valueStore -.-> setValue
+  valueStore -.-> reset
   valueStore -.-> setValueAtPath
   valueStore -.-> updateValueAtPath
   valueStore -.-> insertArrayItem

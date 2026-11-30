@@ -51,12 +51,17 @@ This behavior can be changed using the `fieldsValidationDebounceMs` option.
 
 Due to the use of debouncing, field validation is executed asynchronously.
 This may lead to attempts to access component state after the component has been unmounted.
-To prevent this issue, use the following code (not required for `SimpleForm`):
+To prevent this issue, cancel validation when the form is destroyed with
+`cancelValidation(form)` (not required for `BasicForm`/`SimpleForm`, or when
+the form is wired with `handlers(form)`, which cancel pending validation for
+both tasks when the `<form>` is destroyed):
 
 ```ts
+import { onDestroy } from "svelte";
+import { cancelValidation } from "@sjsf/form";
+
 onDestroy(() => {
-  form.validation.abort();
-  form.fieldsValidation.abort();
+  cancelValidation(form);
 });
 ```
 

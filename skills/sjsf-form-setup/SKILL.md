@@ -114,13 +114,17 @@ Pass `initialValue` to seed the form. SJSF merges schema defaults into it:
 <BasicForm {form} />
 ```
 
-Use `setValue(form, value)` to replace the whole form value, `setValueAtPath` /
-`updateValueAtPath` to edit a field, and `reset(form)` to restore
-`initialValue`. Use `getValue(form)` for a live, non-copying read; in a
-reactive context it tracks only the properties you read. It is typed as
+Use `reset(form, value)` to replace the whole form value and clear validation,
+field state and errors; `reset(form)` restores `initialValue`. Use
+`setValueAtPath` / `updateValueAtPath` to edit a field without resetting the
+form. Use `getValue(form)` for a live, non-copying read; in a reactive context
+it tracks only the properties you read. It is typed as
 `ReadonlySchemaValue | undefined`, so treat it as read-only and use the value
 commands to update the form. Use `getValueSnapshot(form)` when you need a
-detached copy. See
+detached copy. A reactive `initialValue` reseed clears the same state as
+`reset` and re-applies `initialErrors`. Field edits and other value commands
+leave errors to validation.
+See
 [Form Options Reference](references/form-options.md) for complete configuration
 options and value mutation guidance.
 

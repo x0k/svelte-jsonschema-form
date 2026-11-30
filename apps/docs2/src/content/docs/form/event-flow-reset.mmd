@@ -1,13 +1,13 @@
 flowchart TD
-  trigger["Reset trigger\n(reset(form) or handlers(form) reset)"]
+  trigger["Reset trigger\n(reset(form), reset(form, data)\nor handlers(form) reset)"]
   clearTasks["validation.clear()\nfieldsValidation.clear()"]
   clearState["fieldsStateMap.clear()"]
   allFlags["All field state flags wiped"]
   clearErrors["errors.clear()"]
   allErrorsRemoved["All validation errors removed"]
   mergeDefaults["merger.mergeFormDataAndSchemaDefaults"]
-  mergeArgs["{ formData: options.initialValue,\n  schema: options.schema }"]
-  setValue["form[FORM_VALUE].replace(merged value)"]
+  mergeArgs["{ formData: data ?? initialValue,\n  schema: options.schema }"]
+  replaceValue["form[FORM_VALUE].replace(merged value)"]
   valueReset["Form value restored to initial state"]
   done["done"]
 
@@ -18,7 +18,7 @@ flowchart TD
   clearErrors --> allErrorsRemoved
   clearState --> mergeDefaults
   mergeDefaults --> mergeArgs
-  mergeArgs --> setValue
-  setValue --> valueReset
+  mergeArgs --> replaceValue
+  replaceValue --> valueReset
   valueReset --> done
   allErrorsRemoved --> done

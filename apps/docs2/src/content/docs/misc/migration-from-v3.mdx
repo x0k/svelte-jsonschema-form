@@ -40,7 +40,10 @@ The controlled `value` option is gone. Seed the form with `initialValue` and
 change it through the value commands from `@sjsf/form`:
 
 ```ts
-setValue(form, { username: "bob" });
+// Replace the value, keep the form state
+setValueAtPath(form, [], { username: "bob" });
+// Replace the value and reset validation, field state and errors
+reset(form, { username: "bob" });
 setValueAtPath(form, ["username"], "alice");
 updateValueAtPath(form, ["profile"], (profile: SchemaObjectValue) => {
   profile.name = "Alice";
@@ -73,15 +76,20 @@ See [Form state](/form/state/) and
 
 `form.submit(e)` and `form.reset(e)` are removed. Call
 `validate(form, handlers)` and `reset(form)` yourself, or attach
-`handlers(form)` to the `<form>` (as `BasicForm` does) to wire both to the
-form's `onValid` / `onInvalid` options:
+`handlers(form)` to your own `<form>` to wire both to the form's `onValid` /
+`onInvalid` options:
 
 ```svelte
 <form novalidate {@attach handlers(form)}>...</form>
 ```
 
-For custom submit handling, call `validate(form, { onValid, onInvalid })` from
-`onsubmit`.
+`BasicForm` wires the same `validate`/`reset` behavior by default. Its
+`onsubmit` and `onreset` attributes can be overridden, so passing one replaces
+the built-in handling instead of adding to it. For custom submit handling, call
+`validate(form, { onValid, onInvalid })` from `onsubmit`. Both `BasicForm` and
+the `handlers(form)` attachment cancel in-flight validation when the `<form>` is
+destroyed; a custom form that owns its own markup can call
+`cancelValidation(form)` instead.
 
 `form.isSubmitted` and `form.isChanged` are also removed. Use
 `form.validation.status` (`idle`, `processing`, `success`, or `failed`)
