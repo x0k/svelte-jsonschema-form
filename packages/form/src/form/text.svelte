@@ -11,25 +11,25 @@
     id,
     config,
     translate,
-    args = {} as Labels[L],
+    params = {} as Labels[L],
   }: {} extends Labels[L]
     ? {
         id: L;
         config: Config;
         translate: Translate;
-        args?: never;
+        params?: never;
       }
     : {
         id: L;
-        args: Labels[L];
+        params: Labels[L];
         translate: Translate;
         config: Config;
       } = $props();
 
-  const translation = $derived(translate(id, args));
+  const translation = $derived(translate(id, params));
   const iconConfig: IconConfig<L> = $derived({
     config,
-    params: args,
+    params,
     translation,
   });
   const icon: IconDefinition<L> | undefined = $derived(

@@ -224,6 +224,21 @@ See [Form actions](/integrations/form-actions/) and
   custom field.
 - Custom ID builders must implement `idPrefixName()`; `resolveIdPrefixName`
   is removed.
+- The `Text` component takes its translation arguments in a `params` prop
+  instead of `args`. The array item move, copy, and remove labels receive
+  `itemName`, the item's title, so a custom translation can name the row a
+  button acts on:
+
+  ```svelte
+  <Text
+    {config}
+    {translate}
+    id="remove-array-item"
+    params={{ itemName: "Item 1" }}
+  />
+  ```
+
+  See [Translation](/form/translation/).
 
 See [Custom components](/guides/custom-components/) and
 [UI options](/form/ui-schema/#ui-options).

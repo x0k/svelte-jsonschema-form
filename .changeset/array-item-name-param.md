@@ -1,5 +1,5 @@
 ---
-"@sjsf/form": minor
+"@sjsf/form": major
 ---
 
 The array item move, copy and remove labels now translate with the item's title
@@ -17,3 +17,15 @@ const uiSchema = {
 ```
 
 The default `en` and `ru` labels are unchanged.
+
+The exported `Text` component now takes its translation arguments as a `params`
+prop instead of `args`:
+
+```svelte
+<Text
+  {config}
+  id="remove-array-item"
+  {translate}
+  params={{ itemName: "Item 1" }}
+/>
+```
