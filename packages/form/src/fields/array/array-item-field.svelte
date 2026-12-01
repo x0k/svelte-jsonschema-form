@@ -46,6 +46,7 @@
   const canMoveDown = $derived(arrayCtx.canMoveDown(index));
   const toolbar = $derived(canCopy || canRemove || canMoveUp || canMoveDown);
   const errors = $derived(getFieldErrors(ctx, config.path));
+  const args = $derived({ itemName: config.title });
 </script>
 
 {#snippet buttons()}
@@ -59,7 +60,7 @@
         arrayCtx.moveItemUp(index);
       }}
     >
-      <Text {config} id="move-array-item-up" {translate} />
+      <Text {config} id="move-array-item-up" {translate} {args} />
     </Button>
     <Button
       {errors}
@@ -70,7 +71,7 @@
         arrayCtx.moveItemDown(index);
       }}
     >
-      <Text {config} id="move-array-item-down" {translate} />
+      <Text {config} id="move-array-item-down" {translate} {args} />
     </Button>
   {/if}
   {#if canCopy}
@@ -83,7 +84,7 @@
       }}
       disabled={false}
     >
-      <Text {config} id="copy-array-item" {translate} />
+      <Text {config} id="copy-array-item" {translate} {args} />
     </Button>
   {/if}
   {#if canRemove}
@@ -96,7 +97,7 @@
         arrayCtx.removeItem(index);
       }}
     >
-      <Text {config} id="remove-array-item" {translate} />
+      <Text {config} id="remove-array-item" {translate} {args} />
     </Button>
   {/if}
 {/snippet}

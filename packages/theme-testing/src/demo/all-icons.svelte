@@ -21,10 +21,10 @@
     value: () => undefined,
   };
   const labels = {
-    "move-array-item-up": {},
-    "move-array-item-down": {},
-    "remove-array-item": {},
-    "copy-array-item": {},
+    "move-array-item-up": { itemName: "Item" },
+    "move-array-item-down": { itemName: "Item" },
+    "remove-array-item": { itemName: "Item" },
+    "copy-array-item": { itemName: "Item" },
     "remove-object-property": {},
     edit: {},
     clear: {},

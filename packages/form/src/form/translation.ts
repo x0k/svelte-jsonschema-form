@@ -11,10 +11,10 @@ export interface Labels {
   "multi-schema-option-label": { index: number };
   "remove-object-property": {};
   "add-object-property": {};
-  "remove-array-item": {};
-  "copy-array-item": {};
-  "move-array-item-up": {};
-  "move-array-item-down": {};
+  "remove-array-item": { itemName: string };
+  "copy-array-item": { itemName: string };
+  "move-array-item-up": { itemName: string };
+  "move-array-item-down": { itemName: string };
   "add-array-item": {};
   "validation-process-error": { error: FailedTask<unknown> };
   "component-not-found": { type: string };
