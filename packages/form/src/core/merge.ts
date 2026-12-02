@@ -8,7 +8,7 @@ import { isNil } from "#lib/types.js";
 import type { SchemaObjectValue } from "./schema.js";
 import { isSchemaObjectValue } from "./value.js";
 
-export function mergeDefaultsWithFormData<T = any>(
+export function mergeDefaultsWithFormData<T = unknown>(
   defaults?: T,
   formData?: T,
   mergeExtraArrayDefaults = false,
