@@ -61,6 +61,7 @@ function fixVirtualSvelteImports() {
 export default defineConfig({
   site: "https://x0k.github.io",
   base,
+  scopedStyleStrategy: "where",
   trailingSlash: "always",
   i18n: {
     defaultLocale: "en",

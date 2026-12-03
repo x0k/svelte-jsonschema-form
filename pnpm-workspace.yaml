@@ -132,9 +132,16 @@ peerDependencyRules:
     # `runed` has not widened its optional SvelteKit peer to v3 yet.
     "runed>@sveltejs/kit": "3"
 overrides:
+  # Astro's range still allows the older 0.4.9 adapter; use the patched release
+  # so the docs and Astro share one copy.
+  '@astrojs/markdown-satteri': "^0.4.10"
   playwright: "catalog:"
+  # Starlight and its plugins pin `^0.10.3`; dedupe them onto the version the
+  # docs already use so only one native `satteri` binary is installed.
+  satteri: "^0.11.7"
   vite: "catalog:"
 patchedDependencies:
+  '@astrojs/starlight@0.43.2': patches/@astrojs__starlight@0.43.2.patch
   json-schema-to-valibot: patches/json-schema-to-valibot.patch
 allowBuilds:
   "@tailwindcss/oxide": true
