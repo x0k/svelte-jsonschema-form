@@ -1,5 +1,13 @@
 # docs
 
+## 1.18.8
+
+### Patch Changes
+
+- Show the `@sjsf/sveltekit3` version, repository, and changelog on the form actions and remote functions integration pages. ([#545](https://github.com/x0k/svelte-jsonschema-form/pull/545))
+
+- Update the docs site to Astro 7.4.14 and Starlight 0.43.2, and keep declarative shadow DOM content inside `Tabs` so theme demo forms render again. ([#545](https://github.com/x0k/svelte-jsonschema-form/pull/545))
+
 ## 1.18.7
 
 ### Patch Changes
