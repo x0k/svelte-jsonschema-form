@@ -48,7 +48,7 @@ function fixVirtualSvelteImports() {
         const realId = resolve(
           legacyFlowbiteDir,
           "node_modules/flowbite-svelte",
-          subpath,
+          subpath
         );
         return { id: realId, external: true };
       }

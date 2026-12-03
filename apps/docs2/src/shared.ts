@@ -11,6 +11,7 @@ import {
   isValidator,
   optionalPackageName,
   sveltekitPackage,
+  sveltekit3Package,
   themePackage,
   themeParent,
   themes,
@@ -47,6 +48,8 @@ function getPackageByCodeName(n: string) {
       return formPackage;
     case n === "sveltekit":
       return sveltekitPackage;
+    case n === "sveltekit3":
+      return sveltekit3Package;
     case isTheme(n):
       return themePackage(n);
     case isSubTheme(n):
