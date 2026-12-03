@@ -48,7 +48,7 @@ function fixVirtualSvelteImports() {
         const realId = resolve(
           legacyFlowbiteDir,
           "node_modules/flowbite-svelte",
-          subpath
+          subpath,
         );
         return { id: realId, external: true };
       }
@@ -61,6 +61,7 @@ function fixVirtualSvelteImports() {
 export default defineConfig({
   site: "https://x0k.github.io",
   base,
+  scopedStyleStrategy: "where",
   trailingSlash: "always",
   i18n: {
     defaultLocale: "en",

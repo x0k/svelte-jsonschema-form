@@ -1,0 +1,22 @@
+diff --git a/dist/user-components/tabs-processor.js b/dist/user-components/tabs-processor.js
+index 39a2789..00fafc1 100644
+--- a/dist/user-components/tabs-processor.js
++++ b/dist/user-components/tabs-processor.js
+@@ -1,7 +1,6 @@
+-import { htmlToHast } from "satteri";
++import { hastToHtml, htmlToHast } from "satteri";
+ import { CONTINUE, SKIP, visit } from "unist-util-visit";
+ import { select } from "hast-util-select";
+-import { toHtml } from "hast-util-to-html";
+ // src/user-components/tabs-processor.ts
+ const TabItemTagname = "starlight-tab-item";
+ const focusableElementSelectors = [
+@@ -63,7 +62,7 @@ const processPanels = (html, index) => {
+ 		/** Data for each tab panel. */
+ 		panels,
+ 		/** Processed HTML for the tab panels. */
+-		html: toHtml(tree)
++		html: hastToHtml(tree)
+ 	};
+ };
+ export { TabItemTagname, processPanels };
