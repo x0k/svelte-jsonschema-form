@@ -76,7 +76,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -226,7 +226,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -380,7 +380,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -609,7 +609,7 @@ if (import.meta.main) {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -760,7 +760,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -917,7 +917,7 @@ import { createFormMerger, type FormMergerOptions } from "@sjsf/form/mergers/mod
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from "@sjsf/form/resolvers/basic";
+export { createFormResolver as resolver } from "@sjsf/form/resolvers/basic";
 
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
@@ -1078,7 +1078,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -1229,7 +1229,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -1382,7 +1382,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -1545,7 +1545,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -1729,7 +1729,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -1886,7 +1886,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -2257,7 +2257,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -2604,7 +2604,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -2771,7 +2771,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -2938,7 +2938,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -3124,7 +3124,7 @@ import "@sjsf/form/fields/extra/enum-include";
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from "@sjsf/form/resolvers/basic";
+export { createFormResolver as resolver } from "@sjsf/form/resolvers/basic";
 
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
@@ -3304,7 +3304,7 @@ import "@sjsf/form/fields/extra/enum-include";
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from "@sjsf/form/resolvers/basic";
+export { createFormResolver as resolver } from "@sjsf/form/resolvers/basic";
 
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
@@ -3458,7 +3458,7 @@ import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from "@sjsf/form/resolvers/basic";
+export { createFormResolver as resolver } from "@sjsf/form/resolvers/basic";
 
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
@@ -3604,7 +3604,7 @@ export type Model = FromSchema<typeof schema>;",
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -3752,7 +3752,7 @@ import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from "@sjsf/form/resolvers/basic";
+export { createFormResolver as resolver } from "@sjsf/form/resolvers/basic";
 
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
@@ -3978,7 +3978,7 @@ if (import.meta.main) {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -4125,7 +4125,7 @@ export type Model = FromSchema<typeof schema>;",
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -4371,7 +4371,7 @@ import '@hyperjump/json-schema/formats-lite';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -4522,7 +4522,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -4767,7 +4767,7 @@ if (import.meta.main) {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -4918,7 +4918,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -5058,7 +5058,7 @@ export type Model = v.InferInput<typeof schema>;",
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -5196,7 +5196,7 @@ export type Model = z.infer<typeof schema>;",
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -5348,7 +5348,7 @@ import { createFocusOnFirstError } from '@sjsf/form/focus-on-first-error';
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -5563,7 +5563,7 @@ if (import.meta.main) {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';
@@ -5710,7 +5710,7 @@ export type Model = FromSchema<typeof schema>;",
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export { resolver } from '@sjsf/form/resolvers/basic';
+export { createFormResolver as resolver } from '@sjsf/form/resolvers/basic';
 
 export { translation } from '@sjsf/form/translations/en';
 export { defaultFormValueHandler as valueHandler } from '@sjsf/form/value-handlers/default';

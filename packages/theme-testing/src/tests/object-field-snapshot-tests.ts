@@ -9,7 +9,7 @@ import {
   type UiSchema,
   type UiSchemaRoot,
 } from "@sjsf/form";
-import { resolver } from "@sjsf/form/resolvers/compat";
+import { createFormResolver } from "@sjsf/form/resolvers/compat";
 import { describe, test } from "vitest";
 
 import {
@@ -56,7 +56,10 @@ export function objectTests(theme: Theme, matchOptions?: MatchSnapshotOptions) {
       },
       {
         ...matchOptions,
-        defaultFormOptions: { ...matchOptions?.defaultFormOptions, resolver },
+        defaultFormOptions: {
+          ...matchOptions?.defaultFormOptions,
+          resolver: createFormResolver,
+        },
       }
     );
 

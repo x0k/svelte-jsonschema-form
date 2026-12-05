@@ -21,7 +21,7 @@ npx sv add @sjsf
 ```svelte
 <script lang="ts">
   import { createForm, BasicForm, type Schema } from "@sjsf/form";
-  import { resolver } from "@sjsf/form/resolvers/basic";
+  import { createFormResolver } from "@sjsf/form/resolvers/basic";
   import { translation } from "@sjsf/form/translations/en";
   import { defaultFormValueHandler } from "@sjsf/form/value-handlers/default";
   import { createFormMerger } from "@sjsf/form/mergers/modern";
@@ -52,8 +52,8 @@ npx sv add @sjsf
   const form = createForm({
     theme,
     schema,
-    resolver,
     translation,
+    resolver: createFormResolver,
     valueHandler: defaultFormValueHandler,
     merger: createFormMerger,
     validator: createFormValidator,

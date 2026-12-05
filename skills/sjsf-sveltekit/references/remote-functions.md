@@ -6,7 +6,7 @@ comes from `@sjsf/sveltekit3/rf` instead of `@sjsf/form/id-builders/modern`:
 
 ```ts
 // src/lib/sjsf/defaults.ts
-export { resolver } from "@sjsf/form/resolvers/basic";
+export { createFormResolver as resolver } from "@sjsf/form/resolvers/basic";
 export { theme } from "@sjsf/basic-theme";
 import "@sjsf/basic-theme/extra-widgets/textarea-include"; // side-effect includes you use
 export { translation } from "@sjsf/form/translations/en";

@@ -41,5 +41,5 @@ export function getComponent<FT, T extends FoundationalComponentType>(
  * @query
  */
 export function getFieldComponent<T>(ctx: FormState<T>, config: Config) {
-  return getComponent(ctx, ctx[FORM_RESOLVER](config), config);
+  return getComponent(ctx, ctx[FORM_RESOLVER].getFieldType(config), config);
 }

@@ -32,7 +32,7 @@ SJSF favors explicit modular imports over heavy globals. Create a central `defau
 
 ```ts
 // src/lib/sjsf/defaults.ts
-export { resolver } from "@sjsf/form/resolvers/basic";
+export { createFormResolver as resolver } from "@sjsf/form/resolvers/basic";
 export { theme } from "@sjsf/shadcn4-theme"; // Or @sjsf/basic-theme, @sjsf/daisyui5-theme, etc.
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";

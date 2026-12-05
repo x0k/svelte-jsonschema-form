@@ -9,7 +9,7 @@ import {
 import { createFormIdBuilder } from "@sjsf/form/id-builders/modern";
 import { logger } from "@sjsf/form/loggers/noop";
 import { createFormMerger } from "@sjsf/form/mergers/modern";
-import { resolver } from "@sjsf/form/resolvers/basic";
+import { createFormResolver } from "@sjsf/form/resolvers/basic";
 import "@sjsf/form/fields/extra/enum-include";
 import "@sjsf/form/fields/extra/multi-enum-include";
 import "@sjsf/form/templates/extra/optional-object-include";
@@ -28,7 +28,7 @@ import "../src/specs.js";
 export const defaults = {
   theme,
   translation,
-  resolver,
+  resolver: createFormResolver,
   validator: createFormValidator,
   merger: createFormMerger,
   valueHandler: defaultFormValueHandler,

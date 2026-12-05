@@ -9,7 +9,7 @@ import {
   isUnionSchema,
 } from "#core/index.js";
 
-import type { ResolveFieldType } from "../fields.js";
+import type { FormResolver } from "../resolver.js";
 import {
   isCycleRef,
   retrieveUiOption,
@@ -20,41 +20,43 @@ import "../extra-fields/multi-enum.js";
 import "../extra-fields/file.js";
 import "../extra-fields/files.js";
 
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-  return (config) => {
-    const { schema } = config;
-    if (isCycleRef(ctx, config)) {
-      return "expandField";
-    }
-    if (isSelectSchema(ctx, schema)) {
-      return "enumField";
-    }
-    if (isUnionSchema(schema)) {
-      return "unionField";
-    }
-    const xxxOfKey = getXxxOfKey(schema);
-    if (xxxOfKey !== undefined) {
-      return `${xxxOfKey}Field`;
-    }
-    const type = getSimpleSchemaType(schema);
-    if (type === "array") {
-      if (isMultiSelectSchema(ctx, schema)) {
-        return "multiEnumField";
+export function createFormResolver<T>(formState: FormState<T>): FormResolver {
+  return {
+    getFieldType(config) {
+      const { schema } = config;
+      if (isCycleRef(formState, config)) {
+        return "expandField";
       }
-      if (isFixedItemsSchema(schema)) {
-        return "tupleField";
+      if (isSelectSchema(formState, schema)) {
+        return "enumField";
       }
-      if (
-        isFilesArraySchema(ctx, schema) &&
-        retrieveUiOption(ctx, config, "orderable") !== true
-      ) {
-        return "filesField";
+      if (isUnionSchema(schema)) {
+        return "unionField";
       }
-      return "arrayField";
-    }
-    if (isFileSchema(schema)) {
-      return "fileField";
-    }
-    return `${type}Field`;
+      const xxxOfKey = getXxxOfKey(schema);
+      if (xxxOfKey !== undefined) {
+        return `${xxxOfKey}Field`;
+      }
+      const type = getSimpleSchemaType(schema);
+      if (type === "array") {
+        if (isMultiSelectSchema(formState, schema)) {
+          return "multiEnumField";
+        }
+        if (isFixedItemsSchema(schema)) {
+          return "tupleField";
+        }
+        if (
+          isFilesArraySchema(formState, schema) &&
+          retrieveUiOption(formState, config, "orderable") !== true
+        ) {
+          return "filesField";
+        }
+        return "arrayField";
+      }
+      if (isFileSchema(schema)) {
+        return "fileField";
+      }
+      return `${type}Field`;
+    },
   };
 }

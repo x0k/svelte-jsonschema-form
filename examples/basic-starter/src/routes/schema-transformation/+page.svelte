@@ -21,7 +21,7 @@
   import { memoize, weakMemoize } from "@sjsf/form/lib/memoize";
   import { fromFactories } from "@sjsf/form/lib/resolver";
   import { omitExtraData } from "@sjsf/form/omit-extra-data";
-  import { resolver } from "@sjsf/form/resolvers/compat";
+  import { createFormResolver } from "@sjsf/form/resolvers/compat";
   import "@sjsf/form/fields/extra/enum-include";
 
   // https://github.com/sveltejs/svelte/issues/17220
@@ -155,7 +155,7 @@
 
 <SimpleForm
   {...defaults}
-  {resolver}
+  resolver={createFormResolver}
   validator={{
     ...validator,
     validateFormValue(formValue) {

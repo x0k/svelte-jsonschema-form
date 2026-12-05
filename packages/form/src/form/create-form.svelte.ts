@@ -38,7 +38,6 @@ import type { DeepPartial } from "#lib/types.js";
 import type { Theme } from "./components.js";
 import type { Config } from "./config.js";
 import type { FieldsValidation, FormValidation } from "./errors.js";
-import type { ResolveFieldType } from "./fields.js";
 import type { Icons } from "./icons.js";
 import {
   DEFAULT_ID_PREFIX,
@@ -88,6 +87,7 @@ import {
   type Update,
 } from "./model.js";
 import { createFormValueReconciler } from "./reconcile.js";
+import type { FormResolver } from "./resolver.js";
 import {
   getStaleDefaultsTriggerKeys,
   rebuildOldFormData,
@@ -202,7 +202,7 @@ export interface FormOptions<T>
   schema: Schema;
   theme: Theme;
   translation: Translation;
-  resolver: (ctx: FormState<T>) => ResolveFieldType;
+  resolver: Creatable<FormResolver, FormState<T>>;
   idBuilder: Creatable<FormIdBuilder, IdBuilderFactoryOptions>;
   validator: Creatable<FormValidator<T>, ValidatorFactoryOptions>;
   merger: Creatable<FormMerger, MergerFactoryOptions>;
@@ -654,7 +654,7 @@ export function createForm<T>(options: FormOptions<T>): FormState<T> {
       return idBuilder;
     },
     get [FORM_RESOLVER]() {
-      return fieldTypeResolver;
+      return resolver;
     },
     get [FORM_THEME]() {
       return options.theme;
@@ -670,8 +670,8 @@ export function createForm<T>(options: FormOptions<T>): FormState<T> {
     },
     [FORM_MARK_SCHEMA_CHANGE]: scheduleDefaultsInjection,
   };
+  const resolver = $derived(create(options.resolver, formState));
   const reconcileFormValue = $derived(createFormValueReconciler(formState));
-  const fieldTypeResolver = $derived(options.resolver(formState));
 
   function recordChange(change: FormValueChange) {
     if (!mayDropStaleDefaults) {

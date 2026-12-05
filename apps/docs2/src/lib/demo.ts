@@ -3,12 +3,12 @@ import type {
   ExtraUiOptions,
   FormIdBuilder,
   FormMerger,
+  FormResolver,
   FormState,
   FormValidator,
   Icons,
   IdBuilderFactoryOptions,
   MergerFactoryOptions,
-  ResolveFieldType,
   Theme,
   Translation,
   ValidatorFactoryOptions,
@@ -27,7 +27,7 @@ import { createContext, type Component } from "svelte";
 
 interface Defaults {
   idPrefix: string;
-  resolver: <T>(ctx: FormState<T>) => ResolveFieldType;
+  resolver: Creatable<FormResolver, FormState<unknown>>;
   theme: Theme;
   idBuilder: Creatable<FormIdBuilder, IdBuilderFactoryOptions>;
   validator: <T>(options: ValidatorFactoryOptions) => FormValidator<T>;

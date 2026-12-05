@@ -7,7 +7,7 @@
   } from "@sjsf/form";
   import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
   import { overrideByRecord } from "@sjsf/form/lib/resolver";
-  import { resolver } from "@sjsf/form/resolvers/compat";
+  import { createFormResolver } from "@sjsf/form/resolvers/compat";
 
   import * as defaults from "#lib/sjsf/defaults.js";
   import {
@@ -28,7 +28,7 @@
 
   const form = createForm({
     ...defaults,
-    resolver,
+    resolver: createFormResolver,
     schema,
     theme,
     onValid: console.log,

@@ -101,8 +101,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -127,34 +127,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -908,8 +911,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -934,34 +937,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -1122,8 +1128,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -1148,34 +1154,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -1925,8 +1934,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -1951,34 +1960,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -2136,8 +2148,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -2162,34 +2174,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -2939,8 +2954,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -2965,34 +2980,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -3150,8 +3168,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -3176,34 +3194,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -3953,8 +3974,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -3979,34 +4000,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -4164,8 +4188,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -4190,34 +4214,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -4618,7 +4645,7 @@ export {};
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -4641,34 +4668,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -5086,7 +5116,7 @@ export {};
 import "@hyperjump/json-schema/draft-07";
 import "@hyperjump/json-schema/formats-lite";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -5109,34 +5139,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -5426,7 +5459,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -5449,34 +5482,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -5781,8 +5817,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -5807,34 +5843,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -6239,7 +6278,7 @@ export {};
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -6262,34 +6301,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -6712,7 +6754,7 @@ export {};
 import "@hyperjump/json-schema/draft-07";
 import "@hyperjump/json-schema/formats-lite";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -6735,34 +6777,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -7056,7 +7101,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -7079,34 +7124,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -7401,8 +7449,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -7427,34 +7475,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -8200,8 +8251,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -8226,34 +8277,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -8411,8 +8465,8 @@ import "@sjsf-lab/beercss-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -8437,34 +8491,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -9208,8 +9265,8 @@ import "@sjsf-lab/beercss-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -9234,34 +9291,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -9425,8 +9485,8 @@ import "@sjsf/daisyui5-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -9451,34 +9511,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -10242,8 +10305,8 @@ import "@sjsf/daisyui5-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -10268,34 +10331,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -10463,8 +10529,8 @@ import "@sjsf/flowbite3-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -10489,34 +10555,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -11305,8 +11374,8 @@ import "@sjsf/flowbite3-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -11331,34 +11400,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -11520,8 +11592,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -11546,34 +11618,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -12322,8 +12397,8 @@ import "@sjsf/basic-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -12348,34 +12423,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -12545,8 +12623,8 @@ import "@sjsf/shadcn4-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -12571,34 +12649,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -13577,8 +13658,8 @@ import "@sjsf/shadcn4-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -13603,34 +13684,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -13894,8 +13978,8 @@ import "@sjsf/shadcn4-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -13920,34 +14004,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -14908,8 +14995,8 @@ import "@sjsf/shadcn4-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -14934,34 +15021,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -15198,8 +15288,8 @@ import "@sjsf/skeleton4-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -15224,34 +15314,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -16020,8 +16113,8 @@ import "@sjsf/skeleton4-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -16046,34 +16139,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -16245,8 +16341,8 @@ import "@sjsf/skeleton5-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -16271,34 +16367,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -17071,8 +17170,8 @@ import "@sjsf/skeleton5-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -17097,34 +17196,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -17290,8 +17392,8 @@ import "@sjsf-lab/svar-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -17316,34 +17418,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -18091,8 +18196,8 @@ import "@sjsf-lab/svar-theme/extra-widgets/textarea-include";
 
 import {
 	isCycleRef,
+	type FormResolver,
 	type FormState,
-	type ResolveFieldType,
 	type ValidatorFactoryOptions
 } from "@sjsf/form";
 
@@ -18117,34 +18222,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -18411,7 +18519,7 @@ export {};
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -18434,34 +18542,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -19314,7 +19425,7 @@ m�B��/7�7���	CM�F����*��ց�{��p����
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -19337,34 +19448,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -19516,7 +19630,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -19539,34 +19653,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -20300,7 +20417,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -20323,34 +20440,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -20577,7 +20697,7 @@ export {};
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -20600,34 +20720,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -21451,7 +21574,7 @@ m�B��/7�7���	CM�F����*��ց�{��p����
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -21474,34 +21597,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -21653,7 +21779,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -21676,34 +21802,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -22437,7 +22566,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -22460,34 +22589,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -22751,7 +22883,7 @@ export {};
 import "@hyperjump/json-schema/draft-07";
 import "@hyperjump/json-schema/formats-lite";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -22774,34 +22906,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -23662,7 +23797,7 @@ m�B��/7�7���	CM�F����*��ց�{��p����
 import "@hyperjump/json-schema/draft-07";
 import "@hyperjump/json-schema/formats-lite";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -23685,34 +23820,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -23862,7 +24000,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -23885,34 +24023,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -24644,7 +24785,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -24667,34 +24808,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -24839,7 +24983,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -24862,34 +25006,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -25623,7 +25770,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -25646,34 +25793,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -25907,7 +26057,7 @@ export {};
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -25930,34 +26080,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -26788,7 +26941,7 @@ m�B��/7�7���	CM�F����*��ց�{��p����
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -26811,34 +26964,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -27013,7 +27169,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -27036,34 +27192,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -27825,7 +27984,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -27848,34 +28007,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -28020,7 +28182,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -28043,34 +28205,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -28804,7 +28969,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -28827,34 +28992,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -28994,7 +29162,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -29017,34 +29185,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";
@@ -29773,7 +29944,7 @@ export const fieldsValidationMode = ON_INPUT | ON_CHANGE;;
 ",
   "src/lib/sjsf/defaults.ts": "import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
 import "@sjsf/basic-theme/extra-widgets/textarea-include";
-import { isCycleRef, type FormState, type ResolveFieldType } from "@sjsf/form";
+import { isCycleRef, type FormResolver, type FormState } from "@sjsf/form";
 
 import {
 	getSimpleSchemaType,
@@ -29796,34 +29967,37 @@ import {
 // import "@sjsf/form/fields/extra/unknown-native-date-include";
 // import "@sjsf/form/fields/extra/unknown-native-file-include";
 // https://x0k.dev/svelte-jsonschema-form/guides/fields-resolution/
-export function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-	return (config) => {
-		const { schema } = config;
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+	return {
+		getFieldType(config) {
+			const { schema } = config;
 
-		if (isCycleRef(ctx, config)) {
-			return "expandField";
+			if (isCycleRef(formState, config)) {
+				return "expandField";
+			}
+
+			if (isUnionSchema(schema)) {
+				return "unionField";
+			}
+
+			const xxxOfKey = getXxxOfKey(schema);
+
+			if (xxxOfKey !== undefined) {
+				return \`\${xxxOfKey}Field\`;
+			}
+
+			const type = getSimpleSchemaType(schema);
+
+			if (type === "array") {
+				return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+			}
+
+			return \`\${type}Field\`;
 		}
-
-		if (isUnionSchema(schema)) {
-			return "unionField";
-		}
-
-		const xxxOfKey = getXxxOfKey(schema);
-
-		if (xxxOfKey !== undefined) {
-			return \`\${xxxOfKey}Field\`;
-		}
-
-		const type = getSimpleSchemaType(schema);
-
-		if (type === "array") {
-			return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-		}
-
-		return \`\${type}Field\`;
 	};
 }
 
+export { createFormResolver as resolver };
 export { translation } from "@sjsf/form/translations/en";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 export { createLogger as logger } from "@sjsf/form/loggers/once";

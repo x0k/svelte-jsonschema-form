@@ -7,7 +7,7 @@
     type UiSchemaRoot,
   } from "@sjsf/form";
   import { createFocusOnFirstError } from "@sjsf/form/focus-on-first-error";
-  import { resolver } from "@sjsf/form/resolvers/compat";
+  import { createFormResolver } from "@sjsf/form/resolvers/compat";
 
   import * as defaults from "#lib/sjsf/defaults.js";
   import {
@@ -35,7 +35,7 @@
 
   const form = createForm({
     ...defaults,
-    resolver,
+    resolver: createFormResolver,
     schema,
     uiSchema,
     onValid: console.log,

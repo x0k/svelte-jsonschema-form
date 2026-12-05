@@ -1,6 +1,6 @@
 <script lang="ts">
   import { BasicForm, createForm, validate } from "@sjsf/form";
-  import { resolver } from "@sjsf/form/resolvers/compat";
+  import { createFormResolver } from "@sjsf/form/resolvers/compat";
 
   import { connect } from "#lib/rf/client/index.js";
 
@@ -10,7 +10,7 @@
 
   const connected = await connect(createPost, {
     ...defaults,
-    resolver,
+    resolver: createFormResolver,
     schema,
     uiSchema,
   });

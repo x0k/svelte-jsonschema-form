@@ -42,6 +42,7 @@ import {
 import {
   createReExport,
   getTopLevelFunction,
+  getTopLevelVariable,
   type NamedImportOptions,
 } from "./lib.ts";
 import type {
@@ -140,7 +141,12 @@ export function createDefaults<T extends CodegenThemeOrSubTheme>({
 }: DefaultsOptions<T>) {
   return transforms.script(({ ast, comments, js: jsApi }) => {
     if (resolver === "inline") {
-      if (!getTopLevelFunction(ast, "resolver")) {
+      if (
+        !getTopLevelFunction(ast, "resolver") &&
+        !getTopLevelVariable(ast, "resolver") &&
+        !getTopLevelFunction(ast, "createFormResolver") &&
+        !getTopLevelVariable(ast, "createFormResolver")
+      ) {
         jsApi.imports.addNamed(ast, {
           imports: [
             "getSimpleSchemaType",
@@ -156,7 +162,7 @@ export function createDefaults<T extends CodegenThemeOrSubTheme>({
         });
         if (isTs) {
           jsApi.imports.addNamed(ast, {
-            imports: ["FormState", "ResolveFieldType"],
+            imports: ["FormResolver", "FormState"],
             from: formPackage.name,
             isType: true,
           });
@@ -167,33 +173,36 @@ export function createDefaults<T extends CodegenThemeOrSubTheme>({
           (f) => `// import "${extraFieldSubPath(f, true)}";`
         );
         const resolverCode = `${extraFieldImports.join("\n")}\n${LINK_COMMENT}\n${ts(
-          `export function resolver<T>(ctx: FormState<T>): ResolveFieldType {`,
+          `function createFormResolver<T>(formState: FormState<T>): FormResolver {`,
           `/**
  * @template T
- * @param {import("@sjsf/form").FormState<T>} ctx
- * @returns {import("@sjsf/form").ResolveFieldType}
+ * @param {import("@sjsf/form").FormState<T>} formState
+ * @returns {import("@sjsf/form").FormResolver}
  */
-export function resolver(ctx) {`
+function createFormResolver(formState) {`
         )}
-  return (config) => {
-    const { schema } = config;
-    if (isCycleRef(ctx, config)) {
-      return "expandField";
-    }
-    if (isUnionSchema(schema)) {
-      return "unionField";
-    }
-    const xxxOfKey = getXxxOfKey(schema);
-    if (xxxOfKey !== undefined) {
-      return \`\${xxxOfKey}Field\`;
-    }
-    const type = getSimpleSchemaType(schema);
-    if (type === "array") {
-      return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
-    }
-    return \`\${type}Field\`;
+  return {
+    getFieldType(config) {
+      const { schema } = config;
+      if (isCycleRef(formState, config)) {
+        return "expandField";
+      }
+      if (isUnionSchema(schema)) {
+        return "unionField";
+      }
+      const xxxOfKey = getXxxOfKey(schema);
+      if (xxxOfKey !== undefined) {
+        return \`\${xxxOfKey}Field\`;
+      }
+      const type = getSimpleSchemaType(schema);
+      if (type === "array") {
+        return isFixedItemsSchema(schema) ? "tupleField" : "arrayField";
+      }
+      return \`\${type}Field\`;
+    },
   };
-}`;
+}
+export { createFormResolver as resolver };`;
         jsApi.common.appendFromString(ast, {
           code: resolverCode,
           comments,
@@ -202,6 +211,7 @@ export function resolver(ctx) {`
     } else {
       const resolverExport = createReExport(ast, {
         name: "resolver",
+        imported: "createFormResolver",
         source: formResolverSubPath(resolver),
       });
       const activeFields = new Set<ExtraFieldFileName>(fields);

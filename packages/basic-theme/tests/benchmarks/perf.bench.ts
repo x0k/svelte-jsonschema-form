@@ -22,7 +22,7 @@ import { DEFAULT_ID_PREFIX } from "@sjsf/form";
 import { createFormIdBuilder } from "@sjsf/form/id-builders/modern";
 import { createLogger } from "@sjsf/form/loggers/once";
 import { createFormMerger } from "@sjsf/form/mergers/modern";
-import { resolver } from "@sjsf/form/resolvers/basic";
+import { createFormResolver } from "@sjsf/form/resolvers/basic";
 import "@sjsf/form/fields/extra/enum-include";
 import "@sjsf/form/fields/extra/multi-enum-include";
 import "@sjsf/form/templates/extra/optional-array-include";
@@ -43,7 +43,7 @@ const idBuilder = createFormIdBuilder({ idPrefix: DEFAULT_ID_PREFIX });
 const defaults = {
   theme,
   translation,
-  resolver,
+  resolver: createFormResolver,
   validator: createFormValidator,
   merger: createFormMerger,
   valueHandler: defaultFormValueHandler,

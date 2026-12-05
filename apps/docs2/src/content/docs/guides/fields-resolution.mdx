@@ -11,14 +11,17 @@ import basicResolverCode from "pkgs/form/src/form/resolvers/basic?raw";
 import compatResolverCode from "pkgs/form/src/form/resolvers/compat?raw";
 
 To determine which field to use to display your JSON Schema,
-the form uses `resolver` function.
+the form uses a `FormResolver` service. The resolver captures the form state
+when it is created, and its `getFieldType` method selects the field for a
+config.
 
-Let's take a look at the `basic` resolver implementation
+Let's take a look at the `basic` resolver factory
 (`@sjsf/form/resolvers/basic`):
 
 <Code code={basicResolverCode} lang="typescript" />
 
-As you can see `resolver` just selects the field according to the schema type.
+As you can see, `getFieldType` just selects the field according to the schema
+type.
 
 This approach is simple and straightforward, but in some cases it can lead to
 additional work.
@@ -47,22 +50,24 @@ const uiSchema: UiSchema = {
 };
 ```
 
-Or you can modify `resolver` so that `enumField` is always used
+Or you can modify the resolver so that `enumField` is always used
 when a schema with `enum` is detected:
 
 ```ts
-return ({ schema }) => {
-  if (schema.enum !== undefined) {
-    return "enumField"
-  }
-  ...
-}
+const resolver: FormResolver = {
+  getFieldType(config) {
+    if (config.schema.enum !== undefined) {
+      return "enumField";
+    }
+    ...
+  },
+};
 ```
 
-It is recommended that you copy the `basic` resolver code into your project and
-modify it to suit your needs.
+It is recommended that you copy the `basic` resolver factory into your project
+and modify it to suit your needs.
 
-As an example (or temporary solution) you can use the `compat` resolver
+As an example (or temporary solution) you can use the `compat` resolver factory
 (`@sjsf/form/resolvers/compat`) that reproduces resolution logic from v1:
 
 <Code code={compatResolverCode} lang="typescript" />

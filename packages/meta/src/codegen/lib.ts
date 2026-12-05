@@ -83,6 +83,21 @@ export function createReExport(
   return namedExport;
 }
 
+export function getTopLevelVariable(node: AstTypes.Program, name: string) {
+  return node.body.find((item) => {
+    const decl =
+      item.type === "ExportNamedDeclaration" && item.declaration
+        ? item.declaration
+        : item;
+    return (
+      decl.type === "VariableDeclaration" &&
+      decl.declarations.some(
+        (decl) => decl.id.type === "Identifier" && decl.id.name === name
+      )
+    );
+  });
+}
+
 export function getTopLevelFunction(node: AstTypes.Program, name: string) {
   return node.body.find(
     (

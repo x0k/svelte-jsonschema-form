@@ -1,6 +1,6 @@
 <script lang="ts">
   import { BasicForm, createForm, getValueSnapshot } from "@sjsf/form";
-  import { resolver } from "@sjsf/form/resolvers/compat";
+  import { createFormResolver } from "@sjsf/form/resolvers/compat";
   import { fromValidators } from "@sjsf/form/validators/precompile";
   import { createFormValidatorFactory } from "@sjsf/hyperjump-validator/precompile";
   import "@hyperjump/json-schema/formats-lite";
@@ -20,7 +20,7 @@
       validatorRetriever: fromValidators(validators),
     }),
     fieldsValidationMode,
-    resolver,
+    resolver: createFormResolver,
   });
 </script>
 

@@ -14,7 +14,9 @@ const uiSchema = {
 // picks `oneOfField`/`anyOfField` for schemas with alternatives before it looks at
 // `type: "boolean"`, so a custom resolver is needed to reach `booleanSelectField`
 // with such a schema. The field intentionally ignores alternatives.
-const booleanFieldResolver = () => () => "booleanField" as const;
+const booleanFieldResolver = {
+  getFieldType: () => "booleanField" as const,
+};
 
 describe("boolean select field", () => {
   test("renders the boolean enum as Yes/No", async () => {

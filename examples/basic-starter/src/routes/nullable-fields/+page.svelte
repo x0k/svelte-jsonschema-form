@@ -3,8 +3,8 @@
     createForm,
     BasicForm,
     type Schema,
+    type FormResolver,
     type FormState,
-    type ResolveFieldType,
     getValueSnapshot,
   } from "@sjsf/form";
   import { extendByRecord } from "@sjsf/form/lib/resolver";
@@ -59,13 +59,15 @@
     required: ["foo"],
   } as const satisfies Schema;
 
-  function resolver<T>(ctx: FormState<T>): ResolveFieldType {
-    const resolve = defaults.resolver(ctx);
-    return (config) => {
-      if (isNullableField(config.schema)) {
-        return "nullableField";
-      }
-      return resolve(config);
+  function createFormResolver<T>(formState: FormState<T>): FormResolver {
+    const base = defaults.resolver(formState);
+    return {
+      getFieldType(config) {
+        if (isNullableField(config.schema)) {
+          return "nullableField";
+        }
+        return base.getFieldType(config);
+      },
     };
   }
 
@@ -74,7 +76,7 @@
     theme: extendByRecord(defaults.theme, {
       nullableField,
     }),
-    resolver,
+    resolver: createFormResolver,
     schema,
     onValid: console.log,
   });

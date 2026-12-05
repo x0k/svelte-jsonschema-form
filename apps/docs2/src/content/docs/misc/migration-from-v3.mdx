@@ -198,6 +198,32 @@ validation API.
 See [Form actions](/integrations/form-actions/) and
 [Remote functions](/integrations/remote-functions/).
 
+## Field resolution
+
+`ResolveFieldType` is gone. Field resolution is now a `FormResolver` service
+with a `getFieldType(config)` method, created once with the form state:
+
+```ts
+import type { FormResolver, FormState } from "@sjsf/form";
+
+function createFormResolver<T>(formState: FormState<T>): FormResolver {
+  return {
+    getFieldType(config) {
+      // ...
+    },
+  };
+}
+```
+
+`FormOptions.resolver` accepts either the service or a factory that receives the
+form state. The built-in `resolver` exports from
+`@sjsf/form/resolvers/basic` and `@sjsf/form/resolvers/compat` are renamed to
+`createFormResolver`; update direct imports to
+`resolver: createFormResolver`. A defaults module that is spread into
+`createForm` can keep `export { createFormResolver as resolver }`.
+
+See [Fields resolution](/guides/fields-resolution/).
+
 ## Custom components
 
 - Enum options: `FormEnumOption.mappedValue` is required. Create options with

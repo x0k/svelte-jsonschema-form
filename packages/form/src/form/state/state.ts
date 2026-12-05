@@ -15,7 +15,6 @@ import type { Theme } from "../components.js";
 import type { Config } from "../config.js";
 import type { FormValidation, FieldsValidation } from "../errors.js";
 import type { FieldState } from "../field-state.js";
-import type { ResolveFieldType } from "../fields.js";
 import type { Icons } from "../icons.js";
 import type { FieldPath, FormIdBuilder, Id } from "../id.js";
 import {
@@ -54,6 +53,7 @@ import type {
   KeyedArraysMap,
   RegisteredPathTrieRef,
 } from "../model.js";
+import type { FormResolver } from "../resolver.js";
 import type { Translate, Translation } from "../translation.js";
 import {
   type ExtraUiOptions,
@@ -96,7 +96,7 @@ export interface FormState<T> extends CoreContext {
   readonly [FORM_DATA_URL_TO_BLOB]: DataURLToBlob;
   readonly [FORM_TRANSLATION]: Translation;
   readonly [FORM_TRANSLATE]: Translate;
-  readonly [FORM_RESOLVER]: ResolveFieldType;
+  readonly [FORM_RESOLVER]: FormResolver;
   readonly [FORM_THEME]: Theme;
   readonly [FORM_FIELDS_STATE_MAP]: SvelteMap<FieldPath, FieldState>;
   readonly [FORM_CONFIGS_CACHE]: WeakMap<FieldPath, Config>;

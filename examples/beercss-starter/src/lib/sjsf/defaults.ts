@@ -1,4 +1,4 @@
-export { resolver } from "@sjsf/form/resolvers/basic";
+export { createFormResolver as resolver } from "@sjsf/form/resolvers/basic";
 export { defaultFormValueHandler as valueHandler } from "@sjsf/form/value-handlers/default";
 
 export { theme } from "@sjsf-lab/beercss-theme";

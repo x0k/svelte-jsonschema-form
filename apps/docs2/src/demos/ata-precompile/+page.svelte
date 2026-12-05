@@ -1,7 +1,7 @@
 <script lang="ts">
   import { createFormValidatorFactory } from "@sjsf/ata-validator/precompile";
   import { BasicForm, createForm, getValueSnapshot } from "@sjsf/form";
-  import { resolver } from "@sjsf/form/resolvers/compat";
+  import { createFormResolver } from "@sjsf/form/resolvers/compat";
   import { fromValidators } from "@sjsf/form/validators/precompile";
 
   import { getDemoContext } from "@/lib/demo";
@@ -18,7 +18,7 @@
       validatorRetriever: fromValidators(validateFunctions),
     }),
     fieldsValidationMode,
-    resolver,
+    resolver: createFormResolver,
   });
 </script>
 

@@ -10,7 +10,7 @@ export interface FormOptions<T> {
   schema: Schema;
   theme: Theme;
   translation: Translation;
-  resolver: (ctx: FormState<T>) => ResolveFieldType;
+  resolver: Creatable<FormResolver, FormState<T>>;
   idBuilder: Creatable<FormIdBuilder, IdBuilderFactoryOptions>;
   validator: Creatable<FormValidator<T>, ValidatorFactoryOptions>;
   merger: Creatable<FormMerger, MergerFactoryOptions>;

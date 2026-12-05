@@ -1,5 +1,5 @@
 import { getFieldErrors, type Schema, type UiSchema } from "@sjsf/form";
-import { resolver as compatResolver } from "@sjsf/form/resolvers/compat";
+import { createFormResolver as compatResolver } from "@sjsf/form/resolvers/compat";
 import { tick } from "svelte";
 import { describe, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";

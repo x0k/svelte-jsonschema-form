@@ -5,7 +5,7 @@
     setFormContext,
     SubmitButton,
   } from "@sjsf/form";
-  import { resolver } from "@sjsf/form/resolvers/compat";
+  import { createFormResolver } from "@sjsf/form/resolvers/compat";
 
   import { getRemoteFormFieldId } from "#lib/rf/client/index.js";
   import { createFormIdBuilder } from "#lib/rf/index.js";
@@ -30,7 +30,7 @@
         message: i.message,
       }));
     },
-    resolver,
+    resolver: createFormResolver,
     idBuilder: (options) => createFormIdBuilder({ ...options, fieldSuffix }),
     schema,
     uiSchema,

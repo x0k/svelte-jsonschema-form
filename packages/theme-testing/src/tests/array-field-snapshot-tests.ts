@@ -3,7 +3,7 @@
 // Modifications made by Roman Krasilnikov.
 
 import type { Schema, Theme, UiSchema, UiSchemaRoot } from "@sjsf/form";
-import { resolver } from "@sjsf/form/resolvers/compat";
+import { createFormResolver } from "@sjsf/form/resolvers/compat";
 import { describe, test } from "vitest";
 
 import {
@@ -51,7 +51,10 @@ export function arrayFieldTests(
       },
       {
         ...matchOptions,
-        defaultFormOptions: { ...matchOptions?.defaultFormOptions, resolver },
+        defaultFormOptions: {
+          ...matchOptions?.defaultFormOptions,
+          resolver: createFormResolver,
+        },
       }
     );
 

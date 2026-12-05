@@ -38,8 +38,6 @@ export type FoundationalFieldType = keyof {
   ]: K;
 };
 
-export type ResolveFieldType = (config: Config) => FoundationalFieldType;
-
 declare module "./components.js" {
   interface FoundationalComponents {
     stringField: {};
