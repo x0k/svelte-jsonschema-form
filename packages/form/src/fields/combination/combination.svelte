@@ -41,13 +41,12 @@
   let {
     value = $bindable(),
     config,
-    uiOption,
-    field,
+    fieldType,
     restFieldConfig,
     createContext,
     translate,
   }: ComponentProps[F] & {
-    field: F;
+    fieldType: F;
     createContext: <T>(
       options: Omit<
         CombinationContextOptions<T>,
@@ -80,7 +79,7 @@
     combinationFieldConfig && getFieldComponent(ctx, combinationFieldConfig)
   );
 
-  const action = $derived(getFieldAction(ctx, config, field));
+  const action = $derived(getFieldAction(ctx, config, fieldType));
   const errors = $derived(getFieldErrors(ctx, config.path));
 </script>
 
@@ -110,12 +109,11 @@
 {/if}
 <Template
   type="template"
+  {fieldType}
   {config}
   {value}
   {errors}
-  {uiOption}
   action={action && renderAction}
-  showMeta={restFieldConfig === undefined}
 >
   {#snippet optionSelector()}
     {@const props = combinationCtx.optionSelectorProps()}

@@ -76,12 +76,9 @@
 {/snippet}
 <Template
   type="template"
-  showTitle
-  useLabel
-  {uiOption}
+  fieldType="enumField"
   {widgetType}
   {value}
-  {description}
   {config}
   {errors}
   action={action && renderAction}

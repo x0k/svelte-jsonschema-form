@@ -6,6 +6,7 @@ import type {
 } from "../components.js";
 import type { Config } from "../config.js";
 import { createMessage } from "../error-message.svelte";
+import type { FieldType } from "../fields.js";
 import { FORM_RESOLVER, FORM_THEME, FORM_TRANSLATE } from "../internals.js";
 import type { FormState } from "./state.js";
 
@@ -42,4 +43,26 @@ export function getComponent<FT, T extends FoundationalComponentType>(
  */
 export function getFieldComponent<T>(ctx: FormState<T>, config: Config) {
   return getComponent(ctx, ctx[FORM_RESOLVER].getFieldType(config), config);
+}
+
+/**
+ * @query
+ */
+export function getTemplateProps<T>(
+  ctx: FormState<T>,
+  config: Config,
+  fieldType: FieldType
+) {
+  return ctx[FORM_RESOLVER].getTemplateProps(config, fieldType);
+}
+
+/**
+ * @query
+ */
+export function getCaptionComponentType<T>(
+  ctx: FormState<T>,
+  config: Config,
+  fieldType: FieldType
+) {
+  return ctx[FORM_RESOLVER].getCaptionComponentType(config, fieldType);
 }

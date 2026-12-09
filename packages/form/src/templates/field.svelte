@@ -11,50 +11,42 @@
 
 <script lang="ts">
   import {
+    getCaptionComponentType,
     getComponent,
     getFormContext,
+    getTemplateProps,
     type ComponentProps,
   } from "#form/index.js";
-
-  import { getTemplateProps } from "./get-template-props.js";
 
   const {
     children,
     config,
-    uiOption,
-    showTitle,
-    useLabel,
     errors,
     action,
-    description: descriptionOverride,
+    fieldType,
   }: ComponentProps[typeof templateType] = $props();
 
   const ctx = getFormContext();
 
   const Layout = $derived(getComponent(ctx, "layout", config));
-  const TitleOrLabel = $derived(
-    getComponent(
-      ctx,
-      (uiOption("useLabel") ?? useLabel) ? "label" : "title",
-      config
-    )
+  const Caption = $derived(
+    getComponent(ctx, getCaptionComponentType(ctx, config, fieldType), config)
   );
   const Description = $derived(getComponent(ctx, "description", config));
   const ErrorsList = $derived(getComponent(ctx, "errorsList", config));
   const Help = $derived(getComponent(ctx, "help", config));
 
-  const { title, description, showMeta } = $derived(
-    getTemplateProps(uiOption, config, descriptionOverride)
+  const { showMeta, title, description, help } = $derived(
+    getTemplateProps(ctx, config, fieldType)
   );
-  const help = $derived(uiOption("help"));
 </script>
 
 <Layout type="field" {config} {errors}>
-  {#if showMeta && ((showTitle && title) || description)}
+  {#if showMeta}
     <Layout type="field-meta" {config} {errors}>
-      {#if showTitle && title}
+      {#if title}
         <Layout type="field-title-row" {config} {errors}>
-          <TitleOrLabel {templateType} {title} {config} {errors} />
+          <Caption {templateType} {title} {config} {errors} />
           {@render action?.()}
         </Layout>
       {/if}
@@ -69,7 +61,7 @@
   {#if errors.length > 0}
     <ErrorsList {errors} {config} />
   {/if}
-  {#if help !== undefined}
+  {#if help}
     <Help {help} {config} {errors} />
   {/if}
 </Layout>

@@ -2,11 +2,11 @@
   const key = `anyOf`;
   // Keep the name a string literal: `packages/meta/scripts/extract-fields.ts`
   // reads it to build the field registry.
-  const field = "anyOfField";
+  const fieldType = "anyOfField";
   const suffix = key.toLowerCase() as Lowercase<typeof key>;
   declare module "../../form/index.js" {
     interface ActionFields {
-      [field]: {};
+      [fieldType]: {};
     }
   }
 </script>
@@ -25,13 +25,13 @@
     config,
     uiOption,
     translate,
-  }: ComponentProps[typeof field] = $props();
+  }: ComponentProps[typeof fieldType] = $props();
 </script>
 
 <Combination
   type="field"
   bind:value
-  {field}
+  {fieldType}
   {config}
   {uiOption}
   {translate}

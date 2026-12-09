@@ -29,8 +29,6 @@
     uiOption,
     fromValue,
     toValue,
-    showTitle,
-    useLabel,
   }: {
     field: F;
     widgetType: T;
@@ -39,8 +37,6 @@
     value: V;
     fromValue: (v: V) => ComponentProps[T]["value"];
     toValue: (v: ComponentProps[T]["value"]) => V;
-    showTitle: boolean;
-    useLabel: boolean;
   } = $props();
 
   const Template = $derived(getComponent(ctx, "fieldTemplate", config));
@@ -73,10 +69,8 @@
 {/snippet}
 <Template
   type="template"
-  {showTitle}
-  {useLabel}
+  fieldType={field}
   {widgetType}
-  {uiOption}
   {value}
   {config}
   {errors}

@@ -8,11 +8,11 @@ import {
 import type { FormResolver } from "../resolver.js";
 import { isCycleRef, type FormState } from "../state/index.js";
 
-export function createFormResolver<T>(formState: FormState<T>): FormResolver {
+export function createFormResolver<T>(ctx: FormState<T>): FormResolver {
   return {
     getFieldType(config) {
       const { schema } = config;
-      if (isCycleRef(formState, config)) {
+      if (isCycleRef(ctx, config)) {
         return "expandField";
       }
       if (isUnionSchema(schema)) {

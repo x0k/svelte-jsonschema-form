@@ -6,15 +6,15 @@ import type {
   ComponentType,
   Config,
   FieldErrors,
+  FieldType,
   FoundationalComponentType,
-  UiOption,
 } from "#form/index.js";
 
 export interface TemplateCommonProps<V extends SchemaValue> {
   type: "template";
+  fieldType: FieldType;
   value: V | null | undefined;
   config: Config;
-  uiOption: UiOption;
   errors: FieldErrors;
   children: Snippet;
 }
@@ -33,15 +33,8 @@ declare module "../form/index.js" {
   }
   interface ComponentProps {
     fieldTemplate: TemplateCommonProps<SchemaValue> & {
-      showTitle: boolean;
-      useLabel: boolean;
       widgetType: FoundationalComponentType;
       action?: Snippet;
-      /**
-       * Fallback description used when `ui:options.description` is not set.
-       * Takes precedence over the schema description.
-       */
-      description?: string;
     };
   }
 

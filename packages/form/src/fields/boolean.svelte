@@ -30,7 +30,6 @@
   const Template = $derived(getComponent(ctx, "fieldTemplate", config));
   const widgetType = "checkboxWidget";
   const Widget = $derived(getComponent(ctx, widgetType, config));
-  const showTitle = $derived(uiOption("hideTitle") === false);
   const mustBeChecked = $derived(configRequiresTrueValue(config));
 
   const handlers = makeEventHandlers(
@@ -60,10 +59,8 @@
 {/snippet}
 <Template
   type="template"
-  {showTitle}
-  useLabel
+  fieldType="booleanField"
   {widgetType}
-  {uiOption}
   {value}
   {config}
   {errors}

@@ -20,7 +20,6 @@
     config,
     errors,
     action,
-    uiOption,
     showMeta,
   }: ComponentProps[typeof templateType] = $props();
 
