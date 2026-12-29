@@ -13,7 +13,7 @@
     parseJsonSchema,
     type MergerState,
   } from "meta/playground";
-  import { Panel, setTilerContext, type Tiles } from "svelte-tiler";
+  import { Panel, setTilerContext } from "svelte-tiler";
   import { fromRecord } from "svelte-tiler/shared/registry";
   import * as Leaf from "svelte-tiler/tiles/leaf.svelte";
   import * as Split from "svelte-tiler/tiles/split.svelte";
@@ -101,8 +101,9 @@
     };
   });
 
-  const ctx = createTilerContext();
+  const { ctx, dnd, isLeaf } = createTilerContext();
   setTilerContext(ctx);
+  $effect(() => () => dnd[Symbol.dispose]());
   const LEAFS = {
     schema,
     output,
@@ -168,13 +169,13 @@
   const format = createFormatTask();
 </script>
 
-{#snippet editorActions(tile: Tiles["tabs"])}
+{#snippet editorActions(tile: Tabs.Tile)}
   <Button
     size="sm"
     variant="ghost"
     onclick={() => {
       const child = tile.children[tile.selectedTab];
-      if (!child || child.type !== "leaf" || !isLeafName(child.name)) {
+      if (!child || !isLeaf(child) || !isLeafName(child.name)) {
         return;
       }
       const n = child.name;
