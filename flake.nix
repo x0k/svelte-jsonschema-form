@@ -1,8 +1,13 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    playwright.url = "github:pietdevries94/playwright-web-flake/1.65.0";
+    playwright = {
+      url = "github:pietdevries94/playwright-web-flake/1.66.1";
+      # Build the browsers against this repo's nixpkgs so their
+      # interpreter/glibc matches the rest of the shell.
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     mk.url = "github:x0k/mk";
   };
   outputs =
@@ -44,6 +49,11 @@
           ];
           shellHook = ''
             export PLAYWRIGHT_BROWSERS_PATH=${playwright-browsers}
+            # Playwright browsers are fully patchelfed against this shell's
+            # closures; an inherited LD_LIBRARY_PATH (e.g. from the desktop
+            # session or stdenv) would shadow their libraries with
+            # incompatible ones and break chromium launches.
+            unset LD_LIBRARY_PATH
             source <(COMPLETE=''${SHELL##*/} mk)
           '';
         };

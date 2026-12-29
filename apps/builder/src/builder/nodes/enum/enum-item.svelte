@@ -1,5 +1,6 @@
 <script lang="ts">
   import GripVertical from "@lucide/svelte/icons/grip-vertical";
+  import { dragHandle } from "@x0k/svelte-dnd";
   import type { NodeType } from "meta/builder";
 
   import { Input } from "$lib/components/ui/input/index.js";
@@ -26,7 +27,12 @@
   disableSelection
   showRequired={false}
 >
-  <div class="cursor-grab" {@attach draggable.attachHandle}>
+  <div
+    class="cursor-grab"
+    data-testid="drag-handle"
+    data-handle-for={draggable.id}
+    {@attach dragHandle(draggable)}
+  >
     <GripVertical class="size-5" />
   </div>
   <Input

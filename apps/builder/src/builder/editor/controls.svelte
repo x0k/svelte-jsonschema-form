@@ -138,7 +138,7 @@
 
 <div class="flex flex-col gap-2">
   {#each entries as { id, factory, title, nodeType, operatorType } (id)}
-    <NodeFactory createNode={factory} {title}>
+    <NodeFactory id={`palette:${id}`} createNode={factory} {title}>
       {#snippet icon()}
         {@const Icon = operatorType
           ? OPERATOR_ICONS[operatorType]

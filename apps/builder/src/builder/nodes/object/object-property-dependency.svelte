@@ -13,7 +13,7 @@
   import { Label } from "$lib/components/ui/label/index.js";
   import * as Tooltip from "$lib/components/ui/tooltip/index.js";
 
-  import { getBuilderContext } from "../../context.svelte.js";
+  import { getBuilderContext, nodeDropZoneId } from "../../context.svelte.js";
   import { getIndexContext } from "../../index.svelte";
   import type { NodeProps } from "../../model.js";
   import MultiDropZone from "../../multi-dropzone.svelte";
@@ -114,6 +114,7 @@
     </div>
   {/if}
   <MultiDropZone
+    id={nodeDropZoneId(node.id, "properties")}
     showRequired={false}
     bind:nodes={node.properties}
     accept={isCustomizableOrPropertyNode}

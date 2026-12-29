@@ -1,8 +1,35 @@
-import { DragDropManager, Draggable, Droppable, Feedback } from "@dnd-kit/dom";
 import { addFormComponents, createFormValidator } from "@sjsf/ajv8-validator";
 import type { FormValue, Schema, SchemaValue, UiSchema } from "@sjsf/form";
 import { isSchemaValueDeepEqual } from "@sjsf/form/core";
 import { createQuery, type Query } from "@sjsf/form/lib/task.svelte";
+import {
+  accepts,
+  createDnd,
+  createDraggable as createDndDraggable,
+  createDroppable as createDndDroppable,
+  itemType,
+  operation,
+  payloadOf,
+  resolveTarget,
+  sourceOf,
+  type Dnd,
+  type Draggable,
+  type Droppable,
+  type DroppableDetector,
+} from "@x0k/svelte-dnd";
+import * as platform from "@x0k/svelte-dnd/platforms/dom/core";
+import { prepareGhostClone } from "@x0k/svelte-dnd/platforms/dom/ghost";
+import { layoutRectOf } from "@x0k/svelte-dnd/platforms/dom/layout";
+import { createTouchInput } from "@x0k/svelte-dnd/platforms/dom/touch";
+import { autoscroll } from "@x0k/svelte-dnd/plugins/autoscroll";
+import { dragScroll } from "@x0k/svelte-dnd/plugins/drag-scroll";
+import { ghost } from "@x0k/svelte-dnd/plugins/ghost";
+import {
+  clickSuppression,
+  pointerSensor,
+  selectionLock,
+  touchPointer,
+} from "@x0k/svelte-dnd/plugins/pointer-sensor";
 import { isSchemaValidator } from "meta";
 import {
   themeCustomizableNodeTypes,
@@ -82,20 +109,24 @@ import {
 export const [getBuilderContext, setBuilderContext] =
   createContext<BuilderContext>();
 
-type UniqueId = string | number;
-
-export interface DndData {
-  node: Node;
-}
-
 export interface DroppableOptions<N extends Node> {
+  id: string;
   accept: (node: Node) => node is N;
   onDrop: (node: N) => void;
 }
 
 export interface DraggableOptions {
+  id: string;
   node: Node;
   unmount: () => void;
+}
+
+export function nodeDraggableId(nodeId: NodeId): string {
+  return `node:${nodeId}`;
+}
+
+export function nodeDropZoneId(nodeId: NodeId, slot: string): string {
+  return `node:${nodeId}:${slot}`;
 }
 
 export interface NodeRef {
@@ -140,22 +171,79 @@ const noopNodeRef: NodeRef = {
 const noopReadonlyNodeRef: ReadonlyNodeRef = {
   current: undefined,
 };
+const builderPlatform = {
+  ...platform,
+  ...createTouchInput(),
+  layoutRectOf,
+  prepareGhostClone,
+};
+export type BuilderPlatform = typeof builderPlatform;
+
+export type BuilderDraggable = Draggable<Node, Node, BuilderPlatform>;
+export type BuilderDroppable = Droppable<Node, Node, BuilderPlatform>;
+
+/**
+ * Matches dnd-kit's default collision detection: the pointer wins over shape
+ * overlap, closest center wins among pointer hits, and shape overlap keeps
+ * bouncing drags to a nearby target when the pointer leaves it.
+ */
+const builderCollisionDetector: DroppableDetector<Node, BuilderPlatform> = ({
+  point,
+  shape,
+  rect,
+}) => {
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  const distance = Math.hypot(point.x - centerX, point.y - centerY);
+  if (
+    point.x >= rect.left &&
+    point.x <= rect.right &&
+    point.y >= rect.top &&
+    point.y <= rect.bottom
+  ) {
+    return distance - 1e9;
+  }
+  const width =
+    Math.min(shape.left + shape.width, rect.right) -
+    Math.max(shape.left, rect.left);
+  const height =
+    Math.min(shape.top + shape.height, rect.bottom) -
+    Math.max(shape.top, rect.top);
+  if (width <= 0 || height <= 0) {
+    return null;
+  }
+  const intersection = width * height;
+  const ratio =
+    intersection /
+    (shape.width * shape.height + rect.width * rect.height - intersection);
+  return 1e9 - ratio / Math.max(1, distance);
+};
 
 export class BuilderContext {
-  #dnd = new DragDropManager({
-    plugins: [Feedback.configure({ dropAnimation: null })],
+  #dnd: Dnd<Node, BuilderPlatform> = createDnd({
+    platform: builderPlatform,
+    resolveTarget,
+    itemType: itemType<Node>(),
+    plugins: [
+      pointerSensor({
+        clickSuppression: clickSuppression(),
+        touch: touchPointer({ delay: 250 }),
+        lockSelection: selectionLock(),
+      }),
+      ghost(),
+      autoscroll(),
+      dragScroll(),
+    ],
   });
   #validator = createFormValidator({
     ajvPlugins: (ajv) => addFormComponents(addBuilderFormats(ajv)),
   });
 
-  #sourceId = $state.raw<UniqueId>();
-  #targetId = $state.raw<UniqueId>();
-
-  #onDragStartHandlers = new Map<UniqueId, () => void>();
-  #beforeDropHandlers = new Map<UniqueId, () => void>();
-  #dropHandlers = new Map<UniqueId, (node: Node) => void>();
-  #draggedNode = $state.raw<Node>();
+  readonly #operation = $derived(operation(this.#dnd));
+  readonly #draggedDraggable = $derived.by(() => {
+    const op = this.#operation;
+    return op === undefined ? undefined : sourceOf(op);
+  });
 
   rootNode = $state<CustomizableNode | undefined>();
 
@@ -190,7 +278,7 @@ export class BuilderContext {
   );
 
   get isDragged() {
-    return this.#sourceId !== undefined;
+    return this.#operation !== undefined;
   }
 
   selectNode(nodeRef: NodeRef, showRequired: boolean) {
@@ -359,7 +447,7 @@ export class BuilderContext {
 
   constructor(private readonly highlighter: HighlighterCore) {
     onDestroy(() => {
-      this.#dnd.destroy();
+      this.#dnd[Symbol.dispose]();
     });
     const overrides = THEME_NODE_OVERRIDES[this.theme];
     const obj = createNode(NodeType.Object, overrides) as ObjectNode;
@@ -368,41 +456,6 @@ export class BuilderContext {
       createObjectProperty(createNode(NodeType.String, overrides))
     );
     this.rootNode = obj;
-    this.#dnd.monitor.addEventListener(
-      "beforedragstart",
-      ({ operation: { source } }) => {
-        if (source === null) {
-          return;
-        }
-        const { id, data } = source;
-        this.#sourceId = id;
-        if (id !== undefined) {
-          this.#onDragStartHandlers.get(id)?.();
-          this.#draggedNode = data.node;
-        }
-      }
-    );
-    this.#dnd.monitor.addEventListener("dragover", (event) => {
-      this.#targetId = event.operation.target?.id;
-    });
-    this.#dnd.monitor.addEventListener(
-      "dragend",
-      ({ operation: { target, source } }) => {
-        this.#sourceId = undefined;
-        this.#targetId = undefined;
-        this.#draggedNode = undefined;
-        const tId = target?.id;
-        if (tId === undefined || source === null) {
-          return;
-        }
-        const { id: sId, data } = source;
-        this.#beforeDropHandlers.get(sId)?.();
-        const handler = this.#dropHandlers.get(tId);
-        flushSync(() => {
-          handler?.(data.node);
-        });
-      }
-    );
 
     let cId: number;
     let lastSnap: SchemaValue | undefined;
@@ -527,90 +580,45 @@ export class BuilderContext {
   createDroppable<N extends Node>(
     nodeCtx: NodeContext,
     options: DroppableOptions<N>
-  ) {
-    const id = crypto.randomUUID();
-    const droppable = new Droppable<DndData>(
+  ): BuilderDroppable {
+    const droppable = createDndDroppable<Node, N, Node, BuilderPlatform>(
+      this.#dnd,
       {
-        id,
-        accept(source) {
-          return options.accept(source.data.node);
+        id: options.id,
+        accepts(draggable): draggable is Draggable<N, Node, BuilderPlatform> {
+          return options.accept(payloadOf(draggable));
         },
-      },
-      this.#dnd
-    );
-    $effect(() => {
-      droppable.disabled = nodeCtx.isDragged;
-    });
-    this.#dropHandlers.set(id, (node: Node) => {
-      if (options.accept(node)) {
-        options.onDrop(node);
+        detect: builderCollisionDetector,
+        disabled: () => nodeCtx.isDragged,
+        onDrop({ data }) {
+          flushSync(() => {
+            options.onDrop(data);
+          });
+        },
       }
-    });
-    onDestroy(() => {
-      this.#dropHandlers.delete(id);
-      droppable.destroy();
-    });
-    const self = this;
-    return {
-      get isReady() {
-        return (
-          self.#draggedNode === undefined || options.accept(self.#draggedNode)
-        );
-      },
-      get isOver() {
-        return self.#targetId === id;
-      },
-      attach(element: HTMLElement) {
-        droppable.element = element;
-        return () => {
-          droppable.element = undefined;
-        };
-      },
-    };
+    );
+    return droppable;
   }
 
-  createDraggable(options: DraggableOptions) {
-    const id = crypto.randomUUID();
-    let nodeSnapshot: Node;
-    const draggable = new Draggable<DndData>(
-      {
-        data: {
-          get node() {
-            return nodeSnapshot;
-          },
-        },
-        plugins: [Feedback.configure({ feedback: "clone" })],
-        id,
-      },
-      this.#dnd
+  isDroppableReady(droppable: BuilderDroppable) {
+    return (
+      this.#draggedDraggable === undefined ||
+      accepts(droppable, this.#draggedDraggable)
     );
-    this.#onDragStartHandlers.set(id, () => {
-      nodeSnapshot = $state.snapshot(options.node);
+  }
+
+  createDraggable(options: DraggableOptions): BuilderDraggable {
+    let nodeSnapshot: Node;
+    return createDndDraggable<Node, Node, BuilderPlatform>(this.#dnd, {
+      id: options.id,
+      data: () => nodeSnapshot,
+      onStart: () => {
+        nodeSnapshot = $state.snapshot(options.node);
+      },
+      onBeforeDrop() {
+        options.unmount();
+      },
     });
-    this.#beforeDropHandlers.set(id, options.unmount);
-    onDestroy(() => {
-      this.#onDragStartHandlers.delete(id);
-      this.#beforeDropHandlers.delete(id);
-      draggable.destroy();
-    });
-    const self = this;
-    return {
-      get isDragged() {
-        return self.#sourceId === id;
-      },
-      attach(element: HTMLElement) {
-        draggable.element = element;
-        return () => {
-          draggable.element = undefined;
-        };
-      },
-      attachHandle(element: HTMLElement) {
-        draggable.handle = element;
-        return () => {
-          draggable.handle = undefined;
-        };
-      },
-    };
   }
 
   nodeSchema(node: CustomizableNode) {
@@ -761,6 +769,3 @@ export class BuilderContext {
     return sandboxOpen({ name, platform, files });
   }
 }
-
-export type BuilderDraggable = ReturnType<BuilderContext["createDraggable"]>;
-export type BuilderDroppable = ReturnType<BuilderContext["createDroppable"]>;

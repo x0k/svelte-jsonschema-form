@@ -9,13 +9,20 @@
   import RootNode from "./root-node.svelte";
 
   interface Props {
+    id: string;
     nodes: Node[];
     onDrop: (node: N, index: number) => void;
     accept: (node: Node) => node is N;
     showRequired: boolean;
   }
 
-  const { showRequired, nodes = $bindable(), onDrop, accept }: Props = $props();
+  const {
+    id,
+    showRequired,
+    nodes = $bindable(),
+    onDrop,
+    accept,
+  }: Props = $props();
 
   const ctx = getBuilderContext();
   const nodeCtx = getNodeContext();
@@ -23,6 +30,7 @@
 
 {#if nodes.length === 0}
   {@const droppable = ctx.createDroppable(nodeCtx, {
+    id: `${id}:empty`,
     accept,
     onDrop(node) {
       onDrop(node, 0);
@@ -34,8 +42,9 @@
     {/snippet}
   </DropZone>
 {:else}
-  {#each nodes as nodeId, i (nodeId)}
+  {#each nodes as node, i (node.id)}
     <DropIndicator
+      id={`${id}:before:${node.id}`}
       {accept}
       onDrop={(node) => {
         onDrop(node, i);
@@ -52,6 +61,7 @@
     </Index>
   {/each}
   <DropIndicator
+    id={`${id}:after`}
     {accept}
     onDrop={(node) => {
       onDrop(node, nodes.length);

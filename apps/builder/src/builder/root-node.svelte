@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { isDragged } from "@x0k/svelte-dnd";
+
   import type { Node } from "$lib/builder/index.js";
 
-  import { getBuilderContext } from "./context.svelte.js";
+  import { getBuilderContext, nodeDraggableId } from "./context.svelte.js";
   import { getNodeContext, setNodeContext } from "./node-context.js";
   import { NODES } from "./nodes/index.js";
 
@@ -16,6 +18,7 @@
   const ctx = getBuilderContext();
 
   const draggable = ctx.createDraggable({
+    id: nodeDraggableId(node.id),
     get unmount() {
       return unmount;
     },
@@ -27,7 +30,7 @@
   const nodeCtx = getNodeContext();
   setNodeContext({
     get isDragged() {
-      return nodeCtx.isDragged || draggable.isDragged;
+      return nodeCtx.isDragged || isDragged(draggable);
     },
   });
 

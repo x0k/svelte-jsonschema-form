@@ -9,4 +9,4 @@
   });
 </script>
 
-<SingleDropZone bind:node={ctx.rootNode} showRequired={false} />
+<SingleDropZone id="root" bind:node={ctx.rootNode} showRequired={false} />

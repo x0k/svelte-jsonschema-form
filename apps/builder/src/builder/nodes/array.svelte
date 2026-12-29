@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { NodeType } from "meta/builder";
 
+  import { nodeDropZoneId } from "../context.svelte.js";
   import NodeHeader from "../customizable-node-header.svelte";
   import type { NodeProps } from "../model.js";
   import NodeContainer from "../node-container.svelte";
@@ -22,6 +23,10 @@
   class="flex flex-col gap-0.5"
 >
   <NodeHeader {node} {draggable} {unmount} {showRequired} />
-  <SingleDropZone bind:node={node.item} showRequired={false} />
+  <SingleDropZone
+    id={nodeDropZoneId(node.id, "item")}
+    bind:node={node.item}
+    showRequired={false}
+  />
   <NodeIssues class="pt-3" {node} />
 </NodeContainer>

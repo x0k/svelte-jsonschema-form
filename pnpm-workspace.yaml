@@ -14,7 +14,7 @@ catalog:
   "@internationalized/date": 3.12.4
   "@lucide/svelte": ^1.72.0
   "@picocss/pico": ^2.1.1
-  "@playwright/test": 1.65.0
+  "@playwright/test": 1.66.1
   "@shikijs/langs": ^4.6.0
   "@shikijs/themes": ^4.6.0
   "@skeletonlabs/skeleton": ^5.0.4
@@ -39,6 +39,7 @@ catalog:
   "@typescript-eslint/types": ^8.72.2
   "@valibot/to-json-schema": ^1.8.0
   "@webcontainer/api": ^1.6.4
+  "@x0k/svelte-dnd": ^0.10.1
   acorn: ^8.19.0
   ajv: ^8.20.0
   ajv-formats: ^3.0.1
@@ -66,7 +67,7 @@ catalog:
   lz-string: ^1.5.0
   pikaday: ^1.8.2
   vanilla-calendar-pro: ^3.4.0
-  playwright: 1.65.0
+  playwright: 1.66.1
   postcss: ^8.5.32
   shadcn-svelte: ^1.8.1
   shiki: ^4.6.0
@@ -134,14 +135,14 @@ peerDependencyRules:
 overrides:
   # Astro's range still allows the older 0.4.9 adapter; use the patched release
   # so the docs and Astro share one copy.
-  '@astrojs/markdown-satteri': "^0.4.10"
+  "@astrojs/markdown-satteri": "^0.4.10"
   playwright: "catalog:"
   # Starlight and its plugins pin `^0.10.3`; dedupe them onto the version the
   # docs already use so only one native `satteri` binary is installed.
   satteri: "^0.11.7"
   vite: "catalog:"
 patchedDependencies:
-  '@astrojs/starlight@0.43.2': patches/@astrojs__starlight@0.43.2.patch
+  "@astrojs/starlight@0.43.2": patches/@astrojs__starlight@0.43.2.patch
   json-schema-to-valibot: patches/json-schema-to-valibot.patch
 allowBuilds:
   "@tailwindcss/oxide": true

@@ -12,10 +12,11 @@
   import { getPredicateContext } from "./context.js";
 
   interface Props {
+    id: string;
     node: OperatorNode | undefined;
   }
 
-  let { node = $bindable() }: Props = $props();
+  let { id, node = $bindable() }: Props = $props();
 
   const ctx = getBuilderContext();
   const nodeCtx = getNodeContext();
@@ -26,15 +27,18 @@
 </script>
 
 {#if node}
-  <RootNode
-    showRequired={false}
-    bind:node
-    unmount={() => {
-      node = undefined;
-    }}
-  />
+  {#key node.id}
+    <RootNode
+      showRequired={false}
+      bind:node
+      unmount={() => {
+        node = undefined;
+      }}
+    />
+  {/key}
 {:else}
   {@const droppable = ctx.createDroppable(nodeCtx, {
+    id,
     accept: (node): node is OperatorNode =>
       isOperatorNode(node) && applicableOperators.has(node.op),
     onDrop(n) {
