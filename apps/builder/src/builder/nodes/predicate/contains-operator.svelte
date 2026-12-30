@@ -1,11 +1,16 @@
 <script lang="ts">
-  import { getNodeChild, type ContainsOperator } from "$lib/builder/index.js";
+  import {
+    getNodeChild,
+    type ContainsOperator,
+    type OperatorNode,
+  } from "$lib/builder/index.js";
 
+  import { nodeDropZoneId } from "../../context.svelte.js";
   import { getPredicateContext, setPredicateContext } from "./context.js";
   import OperatorDropzone from "./operator-dropzone.svelte";
 
   interface Props {
-    node: ContainsOperator;
+    node: OperatorNode & ContainsOperator;
   }
 
   let { node = $bindable() }: Props = $props();
@@ -22,7 +27,10 @@
 </script>
 
 {#if child}
-  <OperatorDropzone bind:node={node.operand} />
+  <OperatorDropzone
+    id={nodeDropZoneId(node.id, "operand")}
+    bind:node={node.operand}
+  />
 {:else}
   <div class="text-destructive">
     First, define the child element of the list

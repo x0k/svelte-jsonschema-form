@@ -1,4 +1,6 @@
 <script lang="ts" generics="N extends Node">
+  import { drop, isOver } from "@x0k/svelte-dnd";
+
   import type { Node } from "$lib/builder/index.js";
 
   import {
@@ -16,6 +18,15 @@
   const droppable = ctx.createDroppable(nodeCtx, options);
 </script>
 
-<div class="flex h-2 w-full flex-col justify-center" {@attach droppable.attach}>
-  <div class={["bg-chart-2 h-0.5 w-full", !droppable.isOver && "hidden"]}></div>
+<div
+  class="flex h-2 w-full flex-col justify-center"
+  data-testid="drop-indicator"
+  data-drop-id={options.id}
+  data-over={isOver(droppable) ? "true" : "false"}
+  {@attach drop(droppable)}
+>
+  <div
+    data-testid="drop-indicator-line"
+    class={["bg-chart-2 h-0.5 w-full", !isOver(droppable) && "hidden"]}
+  ></div>
 </div>

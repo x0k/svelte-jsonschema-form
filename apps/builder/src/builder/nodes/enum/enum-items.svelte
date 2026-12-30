@@ -5,7 +5,7 @@
 <script lang="ts">
   import Plus from "@lucide/svelte/icons/plus";
   import { identity } from "@sjsf/form/lib/function";
-  import { EnumValueType } from "meta/builder";
+  import { EnumValueType, type NodeId } from "meta/builder";
   import { untrack } from "svelte";
 
   import {
@@ -16,16 +16,22 @@
   import { Button } from "$lib/components/ui/button/index.js";
   import { Input } from "$lib/components/ui/input/index.js";
 
-  import { getBuilderContext } from "../../context.svelte.js";
+  import {
+    getBuilderContext,
+    nodeDraggableId,
+    nodeDropZoneId,
+  } from "../../context.svelte.js";
   import DropIndicator from "../../drop-indicator.svelte";
   import EnumItem from "./enum-item.svelte";
 
   interface Props {
+    id: NodeId;
     items: EnumItemNode[];
     valueType: EnumValueType;
   }
 
-  let { items = $bindable(), valueType }: Props = $props();
+  let { id, items = $bindable(), valueType }: Props = $props();
+  const itemsDropZoneId = $derived(nodeDropZoneId(id, "items"));
 
   const { toValue } = $derived.by(() => {
     if (valueType === EnumValueType.JSON) {
@@ -120,12 +126,14 @@
       items.splice(i, 1);
     }}
     {@const draggable = ctx.createDraggable({
+      id: nodeDraggableId(item.id),
       unmount,
       get node() {
         return items[i];
       },
     })}
     <DropIndicator
+      id={`${itemsDropZoneId}:before:${item.id}`}
       accept={isEnumItemNode}
       onDrop={(item) => {
         items.splice(i, 0, item);
@@ -140,6 +148,7 @@
     />
   {/each}
   <DropIndicator
+    id={`${itemsDropZoneId}:after`}
     accept={isEnumItemNode}
     onDrop={(item) => {
       items.push(item);

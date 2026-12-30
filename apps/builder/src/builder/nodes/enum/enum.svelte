@@ -35,6 +35,6 @@
       />
     {/snippet}
   </NodeHeader>
-  <EnumItems bind:items={node.items} valueType={node.valueType} />
+  <EnumItems id={node.id} bind:items={node.items} valueType={node.valueType} />
   <NodeIssues {node} />
 </NodeContainer>

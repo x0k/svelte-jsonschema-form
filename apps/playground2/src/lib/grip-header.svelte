@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import type { Tiles } from "svelte-tiler";
+  import type * as Tabs from "svelte-tiler/tiles/tabs.svelte";
   import type { HTMLAttributes } from "svelte/elements";
 
   import Grip from "./grip.svelte";
@@ -9,7 +9,7 @@
 
 {#snippet gripHeader(
   props: HTMLAttributes<HTMLElement>,
-  tile: Tiles["tabs"],
+  tile: Tabs.Tile,
   index: number
 )}
   <div {...props}>

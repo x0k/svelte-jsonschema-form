@@ -13,12 +13,14 @@
   import RootNode from "./root-node.svelte";
 
   interface Props {
+    id: string;
     node: Node | undefined;
     placeholder?: Snippet;
     showRequired: boolean;
   }
 
   let {
+    id,
     node = $bindable(),
     placeholder = defaultPlaceholder,
     showRequired,
@@ -37,9 +39,12 @@
 </script>
 
 {#if node}
-  <RootNode bind:node unmount={() => (node = undefined)} {showRequired} />
+  {#key node.id}
+    <RootNode bind:node unmount={() => (node = undefined)} {showRequired} />
+  {/key}
 {:else}
   {@const droppable = ctx.createDroppable(nodeCtx, {
+    id,
     accept: isCustomizableOrPropertyNode,
     onDrop(newNode) {
       node = isObjectPropertyNode(newNode) ? newNode.property : newNode;

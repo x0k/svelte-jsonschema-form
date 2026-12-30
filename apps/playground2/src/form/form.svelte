@@ -77,7 +77,7 @@
   } from "meta/sandbox";
   import "meta/playground/augmentations";
   import { toast } from "svelte-sonner";
-  import { Panel, setTilerContext, type Tile, type Tiles } from "svelte-tiler";
+  import { Panel, setTilerContext, type Tile } from "svelte-tiler";
   import { fromRecord as registryFromRecord } from "svelte-tiler/shared/registry";
   import * as Leaf from "svelte-tiler/tiles/leaf.svelte";
   import * as Split from "svelte-tiler/tiles/split.svelte";
@@ -355,8 +355,9 @@
     data.theme === "svar" ? (themeManager.isDark ? WillowDark : Willow) : Noop
   );
 
-  const ctx = createTilerContext();
+  const { ctx, dnd, isLeaf, isTabs } = createTilerContext();
   setTilerContext(ctx);
+  $effect(() => () => dnd[Symbol.dispose]());
   const createLeaf = Leaf.setup(
     registryFromRecord({
       schema,
@@ -442,7 +443,7 @@
       }),
     migrations: [
       transformLayout((t) => {
-        if (t.type === "tabs") {
+        if (isTabs(t)) {
           const idx = t.titles.indexOf(UI_SCHEMA_TITLE) + 1;
           if (idx > 0) {
             const selected = t.selectedTab;
@@ -706,7 +707,7 @@
 </Header>
 <Panel bind:layout />
 
-{#snippet smartActions(tile: Tiles["tabs"])}
+{#snippet smartActions(tile: Tabs.Tile)}
   {#if tile.titles[tile.selectedTab] === PREVIEW_TITLE}
     <CopyFormData />
     <Button
@@ -735,7 +736,7 @@
       variant="ghost"
       onclick={() => {
         const child = tile.children[tile.selectedTab];
-        if (!child || child.type !== "leaf") {
+        if (!child || !isLeaf(child)) {
           return;
         }
         const n = toKeyName(child.name);

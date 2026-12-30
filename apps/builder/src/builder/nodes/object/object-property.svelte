@@ -7,7 +7,7 @@
   } from "$lib/builder/index.js";
   import { Button } from "$lib/components/ui/button/index.js";
 
-  import { getBuilderContext } from "../../context.svelte.js";
+  import { getBuilderContext, nodeDropZoneId } from "../../context.svelte.js";
   import type { NodeProps } from "../../model.js";
   import MultiDropzone from "../../multi-dropzone.svelte";
   import NodeContainer from "../../node-container.svelte";
@@ -81,6 +81,7 @@
   {#if hasDeps}
     <div class="flex flex-col gap-0.5 px-2">
       <MultiDropzone
+        id={nodeDropZoneId(node.id, "dependencies")}
         showRequired={false}
         bind:nodes={node.dependencies}
         accept={isObjectPropertyDependencyNode}

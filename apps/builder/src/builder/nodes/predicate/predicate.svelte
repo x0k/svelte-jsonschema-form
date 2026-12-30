@@ -3,6 +3,7 @@
 
   import {
     getBuilderContext,
+    nodeDropZoneId,
     type ReadonlyNodeRef,
   } from "../../context.svelte.js";
   import type { NodeProps } from "../../model.js";
@@ -52,7 +53,10 @@
     disablePadding>Predicate</NodeHeader
   >
   {#if ctx.selectedNode?.id === node.id}
-    <OperatorDropzone bind:node={node.operator} />
+    <OperatorDropzone
+      id={nodeDropZoneId(node.id, "operator")}
+      bind:node={node.operator}
+    />
     <NodeIssues class="pt-4" {node} />
   {/if}
 </NodeContainer>

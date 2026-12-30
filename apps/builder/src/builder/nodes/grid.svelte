@@ -10,7 +10,7 @@
   import { Button } from "$lib/components/ui/button/index.js";
   import Updown from "$lib/components/updown.svelte";
 
-  import { getBuilderContext } from "../context.svelte.js";
+  import { getBuilderContext, nodeDropZoneId } from "../context.svelte.js";
   import NodeHeader from "../customizable-node-header.svelte";
   import type { NodeProps } from "../model.js";
   import NodeContainer from "../node-container.svelte";
@@ -427,6 +427,7 @@
           <ChevronUp />
         </Button>
         <SingleDropZone
+          id={nodeDropZoneId(node.id, `cell:${element.id}`)}
           showRequired
           bind:node={
             () => node.cells[element.index]?.node,

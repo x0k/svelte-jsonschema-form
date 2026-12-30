@@ -41,6 +41,7 @@
     "@sjsf/skeleton4-theme": "workspace:*",
     "@sjsf/skeleton5-theme": "workspace:*",
     "@svar-ui/svelte-core": "catalog:",
+    "@x0k/svelte-dnd": "catalog:",
     "ajv": "catalog:",
     "ajv-formats": "catalog:",
     "ata-validator": "catalog:",
@@ -49,7 +50,7 @@
     "meta": "workspace:*",
     "prettier": "^3.10.1",
     "svelte-exmarkdown": "catalog:",
-    "svelte-tiler": "^0.7.0",
+    "svelte-tiler": "^0.10.0",
     "valibot": "catalog:",
     "zod": "catalog:"
   },

@@ -9,7 +9,7 @@ export default {
   vitePlugin: {
     dynamicCompileOptions({ filename }) {
       return {
-        runes: true,
+        ...(filename.includes("/node_modules/") ? {} : { runes: true }),
         css: injectedCss.some((i) => filename.includes(i))
           ? "injected"
           : "external",

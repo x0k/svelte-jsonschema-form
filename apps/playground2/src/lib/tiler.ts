@@ -1,18 +1,54 @@
-import { TilerContext, type Tile, type Tiles } from "svelte-tiler";
+import { createDnd, itemType } from "@x0k/svelte-dnd";
+import * as platform from "@x0k/svelte-dnd/platforms/dom/core";
+import { prepareGhostClone } from "@x0k/svelte-dnd/platforms/dom/ghost";
+import { ghost } from "@x0k/svelte-dnd/plugins/ghost";
+import {
+  clickSuppression,
+  pointerSensor,
+  selectionLock,
+  touchPointer,
+} from "@x0k/svelte-dnd/plugins/pointer-sensor";
+import {
+  TilerContext,
+  createTileTargetResolver,
+  createTileTypeGuard,
+  type Tile,
+  type TileDnd,
+} from "svelte-tiler";
 import type { Constraint } from "svelte-tiler/shared/constraints";
-import { ClonedGhost, DndContext } from "svelte-tiler/shared/dnd.svelte";
 import type { Direction } from "svelte-tiler/shared/spatial";
 import * as Leaf from "svelte-tiler/tiles/leaf.svelte";
 import * as Split from "svelte-tiler/tiles/split.svelte";
 import * as Tabs from "svelte-tiler/tiles/tabs.svelte";
 
+const definitions = [Leaf, Split, Tabs] as const;
+const guards = {
+  isLeaf: createTileTypeGuard(Leaf),
+  isSplit: createTileTypeGuard(Split),
+  isTabs: createTileTypeGuard(Tabs),
+};
+
 export function createTilerContext() {
-  return new TilerContext({
-    dnd: new DndContext({
-      plugins: [new ClonedGhost()],
-    }),
-    definitions: { leaf: Leaf, split: Split, tabs: Tabs },
+  const ctx = new TilerContext({
+    get dnd(): TileDnd {
+      return dnd;
+    },
+    definitions,
   });
+  const dnd = createDnd({
+    platform: { ...platform, prepareGhostClone },
+    resolveTarget: createTileTargetResolver(ctx),
+    itemType: itemType<Tile>(),
+    plugins: [
+      pointerSensor({
+        clickSuppression: clickSuppression(),
+        lockSelection: selectionLock(),
+        touch: touchPointer(),
+      }),
+      ghost(),
+    ],
+  });
+  return { ctx, dnd, ...guards };
 }
 
 export const gapPx = 8;
@@ -23,14 +59,16 @@ export const constraints: Constraint[] = [
 interface SplitOptions {
   type: Direction;
   parent: Tile | undefined;
-  pivot: Tiles["tabs"];
+  pivot: Tabs.Tile;
   offset: number;
-  adjacent: Tiles["tabs"];
+  adjacent: Tabs.Tile;
 }
 
-export function createApplySplit(ctx: TilerContext) {
+export function createApplySplit(
+  ctx: ReturnType<typeof createTilerContext>["ctx"]
+) {
   return ({ parent, type, pivot, adjacent, offset }: SplitOptions) => {
-    if (parent?.type === "split" && parent.direction === type) {
+    if (parent && guards.isSplit(parent) && parent.direction === type) {
       const index =
         parent.children.findIndex((c) => c.id === pivot.id) + offset;
       ctx.insertIntoTile(parent.id, "split", index, {
@@ -39,7 +77,7 @@ export function createApplySplit(ctx: TilerContext) {
       });
       return;
     }
-    const tiles = new Array<Split.SplitTileOptions>(2);
+    const tiles = new Array<Split.TileOptions>(2);
     tiles[1 - offset] = { tile: pivot, constraints };
     tiles[offset] = { tile: adjacent, constraints };
     ctx.replace(

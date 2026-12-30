@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { drag, isDragged } from "@x0k/svelte-dnd";
   import type { Snippet } from "svelte";
   import type { ClassValue } from "svelte/elements";
 
@@ -66,9 +67,11 @@
 </script>
 
 <Container
-  {@attach draggable.attach}
+  data-draggable-id={draggable.id}
+  data-dragged={isDragged(draggable) ? "true" : "false"}
+  {@attach drag(draggable)}
   class={cn(
-    draggable.isDragged && "opacity-70",
+    isDragged(draggable) && "opacity-70",
     ctx.selectedNode?.id === node.id
       ? "border-primary"
       : error

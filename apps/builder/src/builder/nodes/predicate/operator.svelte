@@ -16,6 +16,7 @@
     isContainsOperator,
   } from "$lib/builder/index.js";
 
+  import { nodeDropZoneId } from "../../context.svelte.js";
   import type { NodeProps } from "../../model.js";
   import MultiDropzone from "../../multi-dropzone.svelte";
   import NodeContainer from "../../node-container.svelte";
@@ -47,6 +48,7 @@
   </NodeHeader>
   {#if isNOperator(node)}
     <MultiDropzone
+      id={nodeDropZoneId(node.id, "operands")}
       showRequired={false}
       bind:nodes={node.operands}
       accept={isOperatorNode}
@@ -57,7 +59,10 @@
   {:else if isContainsOperator(node)}
     <ContainsOperator bind:node />
   {:else if isUOperator(node)}
-    <OperatorDropzone bind:node={node.operand} />
+    <OperatorDropzone
+      id={nodeDropZoneId(node.id, "operand")}
+      bind:node={node.operand}
+    />
   {:else if isSOperator(node)}
     <PatternOperator bind:node />
   {:else if isComparisonOperator(node)}

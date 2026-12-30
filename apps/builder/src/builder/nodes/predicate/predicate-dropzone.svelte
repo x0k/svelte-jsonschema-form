@@ -7,7 +7,11 @@
   } from "$lib/builder/index.js";
   import { Button } from "$lib/components/ui/button/index.js";
 
-  import { getBuilderContext, type NodeRef } from "../../context.svelte.js";
+  import {
+    getBuilderContext,
+    nodeDropZoneId,
+    type NodeRef,
+  } from "../../context.svelte.js";
   import DropZone from "../../drop-zone.svelte";
   import { getNodeContext } from "../../node-context.js";
   import RootNode from "../../root-node.svelte";
@@ -31,15 +35,18 @@
 </script>
 
 {#if node.predicate}
-  <RootNode
-    showRequired={false}
-    bind:node={node.predicate}
-    unmount={() => {
-      node.predicate = undefined;
-    }}
-  />
+  {#key node.predicate.id}
+    <RootNode
+      showRequired={false}
+      bind:node={node.predicate}
+      unmount={() => {
+        node.predicate = undefined;
+      }}
+    />
+  {/key}
 {:else}
   {@const droppable = ctx.createDroppable(nodeCtx, {
+    id: nodeDropZoneId(node.id, "predicate"),
     accept: isPredicateNode,
     onDrop(n) {
       node.predicate = n;

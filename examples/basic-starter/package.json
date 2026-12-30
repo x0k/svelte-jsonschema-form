@@ -22,6 +22,7 @@
     "@sjsf/form": "workspace:*",
     "@sjsf/valibot-validator": "workspace:*",
     "@sjsf/zod4-validator": "workspace:*",
+    "@x0k/svelte-dnd": "catalog:",
     "ajv": "catalog:",
     "ajv-formats": "catalog:",
     "ajv-i18n": "catalog:",

@@ -30,6 +30,7 @@ const EXTRA_PACKAGES_META: Record<string, ExtraPackageMeta> = {
   arktype: { name: "arktype", dev: false },
   jsonSchemaTyped: { name: "json-schema-typed", dev: true },
   svelteExmarkdown: { name: "svelte-exmarkdown", dev: false },
+  svelteDnd: { name: "@x0k/svelte-dnd", dev: false },
   fontsourceVariableInter: { name: "@fontsource-variable/inter", dev: true },
   tailwindcssAnimate: {
     name: "tailwindcss-animate",

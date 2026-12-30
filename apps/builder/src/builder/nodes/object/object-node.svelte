@@ -9,7 +9,7 @@
     type CustomizableNode,
   } from "$lib/builder/index.js";
 
-  import { getBuilderContext } from "../../context.svelte.js";
+  import { getBuilderContext, nodeDropZoneId } from "../../context.svelte.js";
   import NodeHeader from "../../customizable-node-header.svelte";
   import type { NodeProps } from "../../model.js";
   import MultiDropZone from "../../multi-dropzone.svelte";
@@ -62,6 +62,7 @@
     {showRequired}
   />
   <MultiDropZone
+    id={nodeDropZoneId(node.id, "properties")}
     showRequired
     bind:nodes={node.properties}
     accept={isCustomizableOrPropertyNode}
