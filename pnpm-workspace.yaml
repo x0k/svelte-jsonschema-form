@@ -70,7 +70,7 @@ catalog:
   postcss: ^8.5.32
   shadcn-svelte: ^1.8.1
   shiki: ^4.6.0
-  svelte: ^5.57.3
+  svelte: ^5.63.1
   svelte-exmarkdown: ^5.0.2
   tailwindcss: ^4.3.5
   typebox: ^1.4.7
