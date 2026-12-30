@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { snapshotWithSymbols } from "#lib/svelte.svelte.js";
+
 import type { Merger } from "./merger.js";
 import { retrieveSchema } from "./resolve.js";
 import { type Schema, REF_FLAG } from "./schema.js";
@@ -16,7 +18,7 @@ beforeEach(() => {
 });
 
 describe("retrieveSchema", () => {
-  it("$state.snapshot should preserve symbol properties", () => {
+  it("snapshotWithSymbols should preserve symbol properties", () => {
     const obj = {
       type: "object",
       properties: {
@@ -25,7 +27,7 @@ describe("retrieveSchema", () => {
       [REF_FLAG]: "#",
     };
 
-    const snap = $state.snapshot(obj);
+    const snap = snapshotWithSymbols(obj);
 
     expect(snap[REF_FLAG]).toBe("#");
   });

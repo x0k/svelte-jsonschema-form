@@ -91,7 +91,7 @@ type PropsCast<
 export type PropertiesCast<From extends AnyComponent, To extends AnyComponent> =
   From extends Component<infer FromProps, any, any>
     ? To extends Component<infer ToProps, any, infer ToBindings>
-      ? PropsCast<FromProps, ToProps, ToBindings>
+      ? PropsCast<FromProps, ToProps, Extract<ToBindings, keyof ToProps | "">>
       : never
     : never;
 

@@ -23,7 +23,6 @@
 
   declare module "../context.js" {
     interface ThemeComponents {
-      // @ts-expect-error too complex
       Calendar: Component<
         WithoutChildrenOrChild<_Calendar.RootProps>,
         {},
