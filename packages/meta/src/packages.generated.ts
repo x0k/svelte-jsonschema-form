@@ -91,6 +91,11 @@ export const EXTRA_PACKAGES = {
     "version": "5.0.2",
     "dev": false
   },
+  "svelteDnd": {
+    "name": "@x0k/svelte-dnd",
+    "version": "0.11.0",
+    "dev": false
+  },
   "fontsourceVariableInter": {
     "name": "@fontsource-variable/inter",
     "version": "5.3.0",

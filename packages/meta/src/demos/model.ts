@@ -28,6 +28,8 @@ export function exampleCategories(): Iterable<ExampleCategory> {
 export enum Tag {
   /** Custom field/description components */
   CustomComponent = "custom component",
+  /** Drag-and-drop integration */
+  Dnd = "dnd",
   /** Enum/selection field handling */
   Enum = "enum",
   /** SvelteKit form actions integration */
